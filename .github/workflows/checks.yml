@@ -30,7 +30,7 @@ jobs:
       - name: Package interactive site and screenshots
         run: |
           cp test-results/*/*.png preview/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         id: preview
         with:
           name: portfolio-preview
