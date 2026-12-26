@@ -129,6 +129,21 @@ function Portfolio() {
 					<a href="https://github.com/Haseebk0678/codepath-project">
 						Memory game ↗
 					</a>
+					<div className="roam" id="roam">
+						<div>
+							<h3>Roam</h3>
+							<p id="roam-description">
+								I built Roam to plan trips around airfare and time off.
+								In this silent demo, I explore routes on a globe, compare
+								return dates for Japan, check fare history and find a
+								break around federal holidays. All fares are sample data.
+							</p>
+							<a href="assets/video/roam-tour.webm" download>Download walkthrough ↓</a>
+						</div>
+						<video controls muted playsInline preload="none"
+							aria-label="Roam dashboard walkthrough" aria-describedby="roam-description"
+							poster="assets/images/roam-cover.jpg" src="assets/video/roam-tour.webm" />
+					</div>
 				</aside>
 				<section id="about">
 					<h2>
