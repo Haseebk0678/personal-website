@@ -127,9 +127,17 @@ export function Sculpture() {
 }
 
 const towers = Array.from({ length: 19 }, (_, i) => i * 44);
+const fullTurn = 360;
+const halfTurn = fullTurn / 2;
+const dialSweep = 270;
+const maxBrightness = 100;
+const degreesPerPercent = dialSweep / maxBrightness;
+const defaultBrightness = 75;
+const brightnessStep = 5;
+const deadZoneFraction = 0.15;
 export function NightDesk() {
-	const [brightness, setBrightness] = useState(75);
-	const previous = useRef(75);
+	const [brightness, setBrightness] = useState(defaultBrightness);
+	const previous = useRef(defaultBrightness);
 	function adjust(value: number) {
 		if (value > 0) previous.current = value;
 		setBrightness(value);
@@ -143,15 +151,19 @@ export function NightDesk() {
 		const x = e.clientX - box.left - box.width / 2;
 		const y = e.clientY - box.top - box.height / 2;
 		const dial = drag.current;
-		if (Math.hypot(x, y) < box.width * 0.15) {
+		if (Math.hypot(x, y) < box.width * deadZoneFraction) {
 			dial.angle = null;
 			return;
 		}
-		const angle = (Math.atan2(x, -y) * 180) / Math.PI;
+		const angle = (Math.atan2(x, -y) * halfTurn) / Math.PI;
 		if (dial.angle !== null) {
 			// Follow the shortest arc across the -180°/180° boundary.
-			const delta = ((angle - dial.angle + 540) % 360) - 180;
-			dial.value = Math.max(0, Math.min(100, dial.value + delta / 2.7));
+			const delta =
+				((angle - dial.angle + fullTurn + halfTurn) % fullTurn) - halfTurn;
+			dial.value = Math.max(
+				0,
+				Math.min(maxBrightness, dial.value + delta / degreesPerPercent),
+			);
 			adjust(Math.round(dial.value));
 		}
 		dial.angle = angle;
@@ -200,7 +212,7 @@ export function NightDesk() {
 				<path fill="#644139" d="M0 242h800v98H0z" />
 				<path stroke="#382836" strokeWidth="3" d="M0 265h800M0 308h800" />
 				<ellipse
-					opacity={brightness / 100}
+					opacity={brightness / maxBrightness}
 					cx="160"
 					cy="207"
 					rx="260"
@@ -232,7 +244,7 @@ export function NightDesk() {
 				tabIndex={0}
 				aria-label="Lamp brightness"
 				aria-valuemin={0}
-				aria-valuemax={100}
+				aria-valuemax={maxBrightness}
 				aria-valuenow={brightness}
 				aria-valuetext={`${brightness}%`}
 				title="Turn to adjust brightness"
@@ -250,19 +262,23 @@ export function NightDesk() {
 				onKeyDown={(e) => {
 					const values: Record<string, number> = {
 						Home: 0,
-						End: 100,
-						ArrowUp: brightness + 5,
-						ArrowRight: brightness + 5,
-						ArrowDown: brightness - 5,
-						ArrowLeft: brightness - 5,
+						End: maxBrightness,
+						ArrowUp: brightness + brightnessStep,
+						ArrowRight: brightness + brightnessStep,
+						ArrowDown: brightness - brightnessStep,
+						ArrowLeft: brightness - brightnessStep,
 					};
 					if (Object.hasOwn(values, e.key)) {
 						e.preventDefault();
-						adjust(Math.min(100, Math.max(0, values[e.key])));
+						adjust(Math.min(maxBrightness, Math.max(0, values[e.key])));
 					}
 				}}
 			>
-				<i style={{ transform: `rotate(${brightness * 2.7 - 135}deg)` }} />
+				<i
+					style={{
+						transform: `rotate(${brightness * degreesPerPercent - dialSweep / 2}deg)`,
+					}}
+				/>
 			</div>
 			<a
 				href="books.html"
