@@ -10,7 +10,7 @@ jobs:
       coverage: ${{ steps.browser.outputs.coverage }}
       preview: ${{ steps.preview.outputs.artifact-url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -30,7 +30,7 @@ jobs:
       - name: Package interactive site and screenshots
         run: |
           cp test-results/*/*.png preview/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         id: preview
         with:
           name: portfolio-preview
