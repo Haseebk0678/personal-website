@@ -1,6 +1,6 @@
 # Haseeb Khan’s portfolio
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000. The committed bundle works directly on GitHub Pages. Run `npm ci` once and `npm run dev` for Vite with React Fast Refresh. Use `npm run build` to regenerate `assets/app.js` and `assets/app.css`. Commit both bundles with their source. The local preview includes a Roam link to the separate dashboard on port 8040. CI checks for drift.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000. The committed bundle works directly on GitHub Pages. Run `npm ci` once and `npm run dev` for Vite with React Fast Refresh. Use `npm run build` to regenerate `assets/app.js` and `assets/app.css`. Commit both bundles with their source. CI checks for drift.
 
 ## Layout
 
