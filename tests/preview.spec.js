@@ -6,10 +6,7 @@ test("the downloaded preview works offline", async ({ page, context }) => {
 		await context.setOffline(true);
 		await page.goto(pathToFileURL("preview/index.html").href);
 		await expect(page.locator("#board button")).toHaveCount(64);
-		await expect(page.getByRole("link", { name: "Roam ↗" })).toHaveAttribute(
-			"href",
-			"http://127.0.0.1:8040/",
-		);
+		await expect(page.getByRole("link", { name: "Roam ↗" })).toHaveCount(0);
 	});
 	await test.step("WHEN a visitor follows the bookshelf link", async () => {
 		await page.getByRole("link", { name: "Browse my bookshelf" }).click();

@@ -64,10 +64,6 @@ function Experience() {
 	);
 }
 
-const localPreview =
-	location.protocol === "file:" ||
-	["127.0.0.1", "localhost", "[::1]"].includes(location.hostname);
-
 function Portfolio() {
 	const [reward, setReward] = useState<HTMLButtonElement | null>(null);
 	const [unlocked, setUnlocked] = useState(readUnlock);
@@ -92,15 +88,6 @@ function Portfolio() {
 					<a href="#work">Work</a>
 					<a href="#about">About</a>
 					<a href="books.html">Books</a>
-					{localPreview && (
-						<a
-							href="http://127.0.0.1:8040/"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Roam ↗
-						</a>
-					)}
 					<a href="#contact">Contact ↘</a>
 				</nav>
 			</header>
