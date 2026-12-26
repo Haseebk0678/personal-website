@@ -1,3 +1,4 @@
+import { PaperMap, Sculpture, NightDesk } from "./Scenes";
 import "./style.css";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
@@ -10,6 +11,7 @@ function Experience() {
 			<div className="index">
 				<h2>Experience</h2>
 				<a href="assets/docs/resume.pdf">Full résumé ↗</a>
+				<Sculpture />
 			</div>
 			<div className="timeline">
 				<div>
@@ -115,17 +117,7 @@ function Portfolio() {
 							width="800"
 							height="800"
 						/>
-						<a href="books.html">
-							<span className="visually-hidden">Explore the bookshelf</span>
-							<svg viewBox="0 0 140 120" aria-hidden="true">
-								<path
-									fill="#f25332"
-									d="M0 53L139 0 99 119 53 80 32 98 36 64Z"
-								/>
-								<path fill="#992e18" d="M36 64L139 0 47 75 32 98Z" />
-								<path fill="#ce3519" d="M32 98L47 75 53 80Z" />
-							</svg>
-						</a>
+						<PaperMap />
 					</figure>
 				</section>
 				<Experience />
@@ -149,6 +141,7 @@ function Portfolio() {
 						origami.
 					</p>
 				</section>
+				<NightDesk />
 				<Bookshelf reward={reward} unlocked={unlocked} />
 				<ChessPuzzle onReward={updateReward} />
 			</main>
