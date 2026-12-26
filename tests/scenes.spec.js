@@ -96,12 +96,15 @@ test("reversing the dial across the bottom seam never jumps to full brightness",
 	const x = box.x + box.width / 2,
 		y = box.y + box.height / 2;
 	const radius = box.width / 2;
-	const diagonal = radius / Math.SQRT2;
+	// Stay inside the circular hit area and outside the center dead zone.
+	const dragRadius = radius / 2;
+	const diagonal = dragRadius / Math.SQRT2;
 	const move = (side) => page.mouse.move(x + side * diagonal, y + diagonal);
 	const right = 1,
 		left = -1;
 	await test.step("WHEN the dial turns counterclockwise through the seam at minimum", async () => {
 		await move(left);
+		expect(await dial.evaluate((element) => element.matches(":hover"))).toBe(true);
 		await page.mouse.down();
 		await move(right);
 	});
