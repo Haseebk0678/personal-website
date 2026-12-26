@@ -21,3 +21,18 @@ test("the downloaded preview works offline", async ({ page, context }) => {
 		);
 	});
 });
+
+test("Roam demo plays offline", async ({ page, context }) => {
+	const video = page.locator("#roam video");
+	await test.step("GIVEN an offline portfolio preview", async () => {
+		await context.setOffline(true);
+		await page.goto(pathToFileURL("preview/index.html").href);
+		await expect(video).toHaveJSProperty("paused", true);
+	});
+	await test.step("WHEN the visitor plays the demo", async () => {
+		await video.evaluate((player) => player.play());
+	});
+	await test.step("THEN the local recording advances", async () => {
+		await expect.poll(() => video.evaluate((player) => player.currentTime)).toBeGreaterThan(0);
+	});
+});

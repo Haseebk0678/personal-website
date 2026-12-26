@@ -185,3 +185,9 @@ button[hidden] { display:none }
   width:85%; height:85%; fill:#fff; stroke:#191e19; stroke-width:1.9;
   stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 2px 1px #26251044);
 }
+.roam { width:100%; display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:1.5rem 0 }
+.roam h3 { font:italic 2.6rem Georgia,serif }
+#roam p { margin:1rem 0; max-width:46ch; font-size:1rem }
+#roam a { text-decoration:underline; text-underline-offset:.25rem }
+.roam video { display:block; width:100%; aspect-ratio:1366/850; border-radius:.65rem; box-shadow:0 6px 22px #46311a22 }
+@media(max-width:760px){ .roam { grid-template-columns:minmax(0,1fr); gap:1.25rem } }
