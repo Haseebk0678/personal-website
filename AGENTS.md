@@ -6,6 +6,8 @@
 
 # Tests
 
+Always add or update corresponding tests for every code change in the same PR. Run the relevant suite before pushing. Avoid magic numbers in implementation and tests. Use named constants or derive values from the behavior under test.
+
 Write all new and changed tests in GIVEN / WHEN / THEN format. Use named Playwright steps for the initial state, action and expected result.
 
 # Engineering approach

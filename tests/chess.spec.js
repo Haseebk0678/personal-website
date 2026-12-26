@@ -154,3 +154,49 @@ test("the reward flies from the egg to the shelf and resets", async ({
 		await expect(page.locator("#egg")).toBeHidden();
 	});
 });
+
+test("Ready Player One stays locked across pages after only two hits", async ({
+	page,
+}) => {
+	await test.step("GIVEN checkmate and a partially cracked egg", async () => {
+		await page.locator('[data-square="e1"]').click();
+		await page.locator('[data-square="e8"]').click();
+		await page.locator("#egg").click();
+		await page.locator("#egg").click();
+		await expect(page.locator("#egg path:visible")).toHaveCount(2);
+	});
+	for (const url of ["/books.html", "/"]) {
+		await test.step(`WHEN the visitor opens ${url}`, async () => {
+			await page.goto(url);
+		});
+		await test.step("THEN only the ordinary recommendations are available", async () => {
+			await expect(
+				page.getByRole("button", { name: "The Secret History" }),
+			).toBeVisible();
+			await expect(
+				page.getByRole("button", { name: "Ready Player One" }),
+			).toHaveCount(0);
+		});
+	}
+});
+
+test("Ready Player One survives opening the reading room in a new tab", async ({
+	page,
+	context,
+}) => {
+	await test.step("GIVEN a visitor cracks the egg completely", async () => {
+		await page.emulateMedia({ reducedMotion: "reduce" });
+		await page.locator('[data-square="e1"]').click();
+		await page.locator('[data-square="e8"]').click();
+		for (let i = 0; i < 3; i++) await page.locator("#egg").click();
+		await expect(page.locator("#bonus")).toBeVisible();
+	});
+	const shelf = await context.newPage();
+	await test.step("WHEN they open the bookshelf directly in another tab", async () => {
+		await shelf.goto("/books.html");
+	});
+	await test.step("THEN the secret book opens without solving the puzzle again", async () => {
+		await shelf.getByRole("button", { name: "Ready Player One" }).click();
+		await expect(shelf.getByRole("dialog")).toContainText("Ernest Cline");
+	});
+});
