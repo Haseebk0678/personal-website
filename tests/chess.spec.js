@@ -19,20 +19,32 @@ test("move king, reset, and solve with rook", async ({ page }, info) => {
 	});
 	await test.step("THEN no reward appears", async () => {
 		await expect(bonus).toBeHidden();
-		await expect(square("g2")).toHaveText("♔");
+		await expect(square("g2")).toHaveAccessibleName("g2 white king");
+		await expect(square("g2").locator("svg")).toHaveCSS(
+			"fill",
+			"rgb(255, 255, 255)",
+		);
 	});
 	await test.step("WHEN reset is pressed", async () => {
 		await page.locator("#reset").click();
 	});
 	await test.step("THEN the king returns", async () => {
-		await expect(square("g1")).toHaveText("♔");
+		await expect(square("g1")).toHaveAccessibleName("g1 white king");
+		await expect(square("g1").locator("svg")).toHaveCSS(
+			"fill",
+			"rgb(255, 255, 255)",
+		);
 	});
 	await test.step("WHEN the rook moves diagonally", async () => {
 		await press("e1");
 		await press("d2");
 	});
 	await test.step("THEN the move is rejected", async () => {
-		await expect(square("e1")).toHaveText("♖");
+		await expect(square("e1")).toHaveAccessibleName("e1 white rook");
+		await expect(square("e1").locator("svg")).toHaveCSS(
+			"fill",
+			"rgb(255, 255, 255)",
+		);
 	});
 	await test.step("WHEN the rook delivers mate", async () => {
 		if (info.project.name === "desktop") {
@@ -41,7 +53,11 @@ test("move king, reset, and solve with rook", async ({ page }, info) => {
 		} else await press("e8");
 	});
 	await test.step("THEN only the egg appears", async () => {
-		await expect(square("e8")).toHaveText("♖");
+		await expect(square("e8")).toHaveAccessibleName("e8 white rook");
+		await expect(square("e8").locator("svg")).toHaveCSS(
+			"fill",
+			"rgb(255, 255, 255)",
+		);
 		await expect(page.locator("#result")).toContainText("Re8#");
 		await expect(bonus).toBeHidden();
 	});
@@ -77,14 +93,21 @@ test("move king, reset, and solve with rook", async ({ page }, info) => {
 		await page.keyboard.press("Escape");
 		await expect(page.locator("#discovery")).toContainText("Ready Player One");
 	});
-	await test.step("WHEN a legacy unlock exists on reload", async () => {
+	await test.step("WHEN the full bookshelf opens", async () => {
+		await page.getByRole("link", { name: "Browse my bookshelf" }).click();
+	});
+	await test.step("THEN the unlocked recommendation appears on the full shelf", async () => {
+		await expect(page.locator("#bonus")).toBeVisible();
+	});
+	await test.step("WHEN the visitor returns home and reloads", async () => {
+		await page.getByRole("link", { name: "← Haseeb Khan" }).click();
 		await page.evaluate(() =>
 			localStorage.setItem("portfolio.mateInOne", "solved"),
 		);
 		await page.reload();
 	});
-	await test.step("THEN the puzzle starts locked", async () => {
-		await expect(bonus).toBeHidden();
+	await test.step("THEN the book stays unlocked and the puzzle is fresh", async () => {
+		await expect(bonus).toBeVisible();
 		await expect(egg).toBeHidden();
 	});
 });
@@ -126,8 +149,8 @@ test("the reward flies from the egg to the shelf and resets", async ({
 	await test.step("WHEN the puzzle resets", async () => {
 		await page.locator("#reset").click();
 	});
-	await test.step("THEN the egg and book disappear", async () => {
-		await expect(page.locator("#bonus")).toBeHidden();
+	await test.step("THEN the egg disappears but the book stays unlocked", async () => {
+		await expect(page.locator("#bonus")).toBeVisible();
 		await expect(page.locator("#egg")).toBeHidden();
 	});
 });
