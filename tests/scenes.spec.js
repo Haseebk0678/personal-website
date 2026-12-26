@@ -88,25 +88,31 @@ test("reversing the dial across the bottom seam never jumps to full brightness",
 	page,
 }) => {
 	const dial = page.getByRole("slider");
-	await dial.press("Home");
-	await dial.evaluate((element) =>
-		element.scrollIntoView({ block: "center", behavior: "instant" }),
-	);
-	const box = await dial.boundingBox();
-	const x = box.x + box.width / 2,
-		y = box.y + box.height / 2;
-	const radius = box.width / 2;
-	// Stay inside the circular hit area and outside the center dead zone.
-	const dragRadius = radius / 2;
-	const diagonal = dragRadius / Math.SQRT2;
-	const move = (side) => page.mouse.move(x + side * diagonal, y + diagonal);
-	const right = 1,
-		left = -1;
-	await test.step("WHEN the dial turns counterclockwise through the seam at minimum", async () => {
-		await move(left);
+	const { left, right } = await test.step("GIVEN the dial is at minimum and the pointer is inside its lower left edge", async () => {
+		await dial.press("Home");
+		await dial.evaluate((element) =>
+			element.scrollIntoView({ block: "center", behavior: "instant" }),
+		);
+		await expect(dial).toHaveAttribute(
+			"aria-valuenow",
+			await dial.getAttribute("aria-valuemin"),
+		);
+		const box = await dial.boundingBox();
+		const centerX = box.x + box.width / 2;
+		const centerY = box.y + box.height / 2;
+		// Stay inside the circular hit area and outside the center dead zone.
+		const radius = box.width / 2;
+		const dragRadius = radius / 2;
+		const diagonal = dragRadius / Math.SQRT2;
+		const left = { x: centerX - diagonal, y: centerY + diagonal };
+		const right = { x: centerX + diagonal, y: centerY + diagonal };
+		await page.mouse.move(left.x, left.y);
 		expect(await dial.evaluate((element) => element.matches(":hover"))).toBe(true);
+		return { left, right };
+	});
+	await test.step("WHEN the dial turns counterclockwise through the seam at minimum", async () => {
 		await page.mouse.down();
-		await move(right);
+		await page.mouse.move(right.x, right.y);
 	});
 	await test.step("THEN the dial stays at its minimum", async () => {
 		await expect(dial).toHaveAttribute(
@@ -115,7 +121,7 @@ test("reversing the dial across the bottom seam never jumps to full brightness",
 		);
 	});
 	await test.step("WHEN the drag reverses", async () => {
-		await move(left);
+		await page.mouse.move(left.x, left.y);
 		await page.mouse.up();
 	});
 	await test.step("THEN brightness increases without jumping to maximum", async () => {
