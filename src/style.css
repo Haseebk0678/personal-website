@@ -40,14 +40,11 @@ dialog form button { margin:0 }
 .jump:hover,button:hover { background:#ac3219; color:white; text-decoration:none }
 figure { position:relative; transform:rotate(3deg); margin-right:4%; padding: 3% 3% 9%; background:white; box-shadow:0 8px 28px #46311a22 }
 img { display:block; width:100%; height:auto;  }
-figure a { position:absolute; width:32%; left:-14%; bottom:2%; transform:rotate(-9deg) }
 .role { margin:.9rem 0; color:#605e54 }
 footer div > a { font-size:clamp(1rem,2vw,1.65rem); letter-spacing:-.04em }
 a:hover { color: #ae3217; text-decoration: underline; text-underline-offset: .25em }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
-  figure a { transition:transform .3s }
-  figure a:hover,figure a:focus-visible { transform:translate(12%,-15%) }
 }
 @media (max-width:850px) {
   section,footer,.hero { grid-template-columns:1fr; gap:2rem }
@@ -81,10 +78,6 @@ figure::after { content:"H. Khan   /   NYC"; position:absolute; bottom:3%; right
 .timeline > div:first-child::before { background:#f25332; box-shadow:0 0 0 5px #f2533220 }
 @media(min-width:851px) {
   .index { position:sticky; top:3rem; align-self:start }
-}
-@media(prefers-reduced-motion:no-preference) {
-  figure a:hover svg { animation:flight .65s ease-in-out }
-  @keyframes flight { 50% { transform:translate(24%,-20%) rotate(10deg) } }
 }
 #projects { display:flex; flex-wrap:wrap; gap:1rem; font-size:.9rem; padding:1.5rem 0; border-top:1px solid #d9d5cc }
 .shelf { display:flex; align-items:end; flex-wrap:wrap; padding:0 8%; border-bottom:14px solid #805030; box-shadow:0 12px 10px -10px #402b2177 }
