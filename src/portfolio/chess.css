@@ -1,0 +1,242 @@
+#chess {
+	align-items: center;
+}
+#result {
+	max-width: 36ch;
+	margin-top: 1.15rem;
+	min-height: 2lh;
+	text-wrap: pretty;
+}
+#chess:not(:has(#board button:focus-visible)) .board-help,
+#chess:has(#board button:focus-visible) .tap-help {
+	display: none;
+}
+.puzzle-actions {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	margin-top: 1rem;
+}
+.puzzle-actions button {
+	min-height: 44px;
+	margin: 0;
+}
+.puzzle-actions button:first-child {
+	padding: 0;
+	background: none;
+	color: inherit;
+	border-radius: 0;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+.puzzle-actions button:disabled {
+	display: none;
+}
+#board {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+	display: grid;
+	grid-template-columns: repeat(8, 1fr);
+	width: 100%;
+	user-select: none;
+}
+#board button {
+	display: grid;
+	place-items: center;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
+	border-radius: 0;
+	aspect-ratio: 1;
+	background: #eee1bc;
+	color: #101510;
+	position: relative;
+}
+#board .dark {
+	background: #83987b;
+}
+#board .piece {
+	touch-action: none;
+	cursor: grab;
+}
+#board .selected {
+	background: #efb44b;
+}
+#board .target::after {
+	content: "";
+	width: 24%;
+	height: 24%;
+	border-radius: 50%;
+	background: #25362488;
+}
+#board button:focus-visible {
+	outline-offset: -3px;
+}
+#board button:disabled {
+	opacity: 1;
+	cursor: default;
+}
+#board svg {
+	width: 85%;
+	height: 85%;
+	pointer-events: none;
+	stroke: #191e19;
+	stroke-width: 1.9;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	filter: drop-shadow(0 2px 1px #26251044);
+}
+#board .white-piece {
+	z-index: 2;
+	fill: white;
+}
+#board .black-piece {
+	fill: #191e19;
+}
+.puzzle {
+	--edge: clamp(1.05rem, 2vw, 1.35rem);
+	position: relative;
+	width: min(100%, 28rem);
+	padding: var(--edge);
+	justify-self: center;
+	border-radius: 6px;
+	background: #293931;
+	color: #f2e6c9;
+	box-shadow:
+		0 4px #18251e,
+		0 12px 18px -6px #1b27194d;
+}
+.files,
+.ranks {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	font: 500 clamp(0.66rem, 1vw, 0.77rem) / 1 monospace;
+}
+.files {
+	inset: auto var(--edge) 0;
+	height: var(--edge);
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+}
+.ranks {
+	inset: var(--edge) auto var(--edge) 0;
+	width: var(--edge);
+	grid-auto-rows: 1fr;
+}
+@media (max-width: 850px) {
+	#chess {
+		gap: 1.25rem;
+	}
+	#result {
+		margin-top: 0.75rem;
+	}
+	.puzzle-actions {
+		margin-top: 0.65rem;
+	}
+}
+#egg {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	margin: 0;
+	padding: 0;
+	width: 76px;
+	height: 98px;
+	background: transparent;
+	filter: drop-shadow(0 6px 7px #35211066);
+}
+#egg span {
+	position: absolute;
+	inset: 0;
+	border-radius: 50% 50% 48% 48% / 64% 64% 36% 36%;
+	border: 3px solid #573219;
+	background:
+		radial-gradient(ellipse at 34% 24%, #fffce5 4%, transparent 23%),
+		repeating-linear-gradient(35deg, transparent 0 14px, #f08d3038 14px 18px),
+		radial-gradient(ellipse at 35% 32%, #fff4a2, #ffbd38 60%, #c3611d);
+}
+#egg span:first-child {
+	clip-path: polygon(0 0, 100% 0, 100% 49%, 72% 40%, 55% 54%, 30% 42%, 0 56%);
+}
+#egg span:nth-child(2) {
+	clip-path: polygon(
+		0 55%,
+		30% 41%,
+		55% 53%,
+		72% 39%,
+		100% 48%,
+		100% 100%,
+		0 100%
+	);
+}
+#egg strong {
+	position: absolute;
+	top: 106%;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 0.35rem 0.8rem;
+	border-radius: 2rem;
+	background: #203e34;
+	white-space: nowrap;
+}
+#egg.cracked {
+	pointer-events: none;
+}
+#egg.cracked strong {
+	display: none;
+}
+#egg.cracked span {
+	opacity: 0;
+}
+#egg.cracked span:first-child {
+	transform: translate(-44px, -42px) rotate(-48deg);
+}
+#egg.cracked span:nth-child(2) {
+	transform: translate(38px, 36px) rotate(35deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+	#egg:not(.cracked) {
+		animation: hatch 0.65s ease-out;
+	}
+	#egg span {
+		transition:
+			transform 0.45s ease-out,
+			opacity 0.28s 0.18s;
+	}
+	@keyframes hatch {
+		from {
+			transform: translate(-25%, -190%) scale(0.1) rotate(-20deg);
+		}
+		60% {
+			transform: translate(-50%, -40%) rotate(10deg);
+		}
+		80% {
+			transform: translate(-50%, -55%) rotate(-7deg);
+		}
+	}
+}
+button[hidden] {
+	display: none;
+}
+#egg {
+	touch-action: manipulation;
+}
+#egg svg {
+	position: absolute;
+	inset: 0;
+	stroke: #542616;
+	stroke-width: 3;
+	stroke-linejoin: round;
+	fill: none;
+}
+#egg path {
+	display: none;
+}
+#egg[data-hits="2"] path,
+#egg[data-hits="1"] path:first-child {
+	display: block;
+}

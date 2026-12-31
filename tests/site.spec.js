@@ -23,7 +23,7 @@ test("navigation, assets, layout and accessibility", async ({
 		).toBe(true);
 		for (const path of [
 			"assets/docs/resume.pdf",
-			"assets/images/portrait.png",
+			"assets/images/portrait.webp",
 			"assets/images/chai.svg",
 			"assets/app.css",
 			"assets/app.js",

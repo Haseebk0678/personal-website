@@ -89,7 +89,9 @@ test("move king, reset, and solve with rook", async ({ page }, info) => {
 		}
 		await expect(bonus).toBeVisible();
 		await bonus.getByRole("button", { name: "Ready Player One" }).click();
-		await expect(bonus.locator("dialog .page p")).toHaveText("To be added");
+		await expect(bonus.locator("dialog .thoughts")).toHaveText("To be added");
+		await expect(bonus.locator(".synopsis")).toContainText("Wade Watts");
+		await expect(bonus.getByRole("button",{name:"Save bookmark"})).toBeVisible();
 		await page.keyboard.press("Escape");
 		await expect(page.locator("#discovery")).toContainText("Ready Player One");
 	});
@@ -198,5 +200,56 @@ test("Ready Player One survives opening the reading room in a new tab", async ({
 	await test.step("THEN the secret book opens without solving the puzzle again", async () => {
 		await shelf.getByRole("button", { name: "Ready Player One" }).click();
 		await expect(shelf.getByRole("dialog")).toContainText("Ernest Cline");
+	});
+});
+
+test("the hint and arrow keys let a keyboard player solve the puzzle", async ({
+	page,
+}) => {
+	const square = (id) => page.locator(`[data-square="${id}"]`);
+	const rook = square("e1");
+	const egg = page.getByRole("button", { name: "Crack the egg" });
+	await test.step("GIVEN a labelled board with matching artwork for both sides", async () => {
+		await expect(page.locator(".files")).toHaveText("abcdefgh");
+		await expect(page.locator(".ranks")).toHaveText("87654321");
+		await expect(square("f7").locator("svg")).toBeVisible();
+		await expect(square("g8").locator("svg")).toBeVisible();
+	});
+	await test.step("WHEN a visitor asks for a hint", () =>
+		page.getByRole("button", { name: "Hint" }).press("Enter"));
+	await test.step("THEN the hint points to the rook without playing the move", async () => {
+		await expect(page.locator("#result")).toContainText("rook");
+		await expect(egg).toBeHidden();
+		await expect(rook).toHaveAttribute("aria-pressed", "false");
+	});
+	await test.step("WHEN the player selects the king and cancels a move", async () => {
+		await rook.press("ArrowRight");
+		await expect(square("g1")).toBeFocused();
+		await page.keyboard.press("Enter");
+		await page.keyboard.press("ArrowUp");
+		await expect(square("g2")).toBeFocused();
+		await page.keyboard.press("Escape");
+	});
+	await test.step("THEN focus returns to the king and all targets clear", async () => {
+		await expect(square("g1")).toBeFocused();
+		await expect(page.locator("#board .target")).toHaveCount(0);
+		await expect(page.locator(".board-help")).toBeVisible();
+	});
+	await test.step("WHEN the rook travels up its file", async () => {
+		await page.keyboard.press("ArrowLeft");
+		await expect(rook).toBeFocused();
+		await page.keyboard.press("Space");
+		await expect(rook).toHaveAttribute("aria-pressed", "true");
+		for (const rank of "2345678") {
+			await page.keyboard.press("ArrowUp");
+			await expect(square(`e${rank}`)).toBeFocused();
+		}
+		await page.keyboard.press("ArrowUp");
+		await expect(square("e8")).toBeFocused();
+		await page.keyboard.press("Enter");
+	});
+	await test.step("THEN mate transfers focus to the egg and the secret is still locked", async () => {
+		await expect(egg).toBeFocused();
+		await expect(page.locator("#bonus")).toBeHidden();
 	});
 });

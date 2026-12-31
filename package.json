@@ -2,11 +2,12 @@
   "name": "portfolio-checks",
   "private": true,
   "scripts": {
-    "lint": "biome lint src tests scripts playwright.config.js vite.config.mjs && html-validate index.html books.html",
+    "prelint": "node scripts/preview.mjs",
+    "lint": "biome lint src tests scripts reviews preview/*.html playwright.config.js vite.config.mjs && html-validate preview/*.html preview/reviews/index.html",
     "test": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test && npm audit --audit-level=high",
-    "build": "vite build",
-    "pretest": "npm run build && node scripts/preview.mjs",
+    "build": "vite build && node scripts/preview.mjs",
+    "pretest": "npm run build",
     "typecheck": "tsc --noEmit",
     "dev": "vite"
   },

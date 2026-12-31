@@ -20,12 +20,12 @@
   box-shadow:inset 0 -3px #49270e66,0 9px 9px #4d2a1238,0 24px 30px #59300e29;
 }
 .displayShelf > div { width:min(36%,15rem); position:relative }
-.displayShelf:has(:global(#bonus):not([hidden])) > div { width:min(28%,15rem) }
+.displayShelf:has(:global(#bonus)) > div { width:min(28%,15rem) }
 .library .displayShelf > div > button {
   display:flex; flex-direction:column; justify-content:space-between; align-items:center;
   width:100%; height:auto; aspect-ratio:2/3; writing-mode:horizontal-tb;
-  padding:16% 9% 12% 13%; border-radius:4px 7px 7px 3px;
-  font:normal clamp(1.05rem,3.8vw,2.35rem)/1.07 Georgia,serif; letter-spacing:-.04em;
+  padding:18% 8% 11% 12%; border-radius:4px 7px 7px 3px;
+  font:normal clamp(1rem,3.8vw,2.25rem)/1.07 Georgia,serif; letter-spacing:-.04em;
   background:linear-gradient(90deg,#0004,transparent 3%,#ffffff21 5%,#0003 7%,transparent 9%),
     repeating-linear-gradient(35deg,#fff1 0 .5px,transparent .5px 3px),var(--cloth);
   outline:1px solid currentColor; outline-offset:-.32em;
@@ -34,18 +34,13 @@
 }
 .library .displayShelf > div:nth-child(2) > button { aspect-ratio: .71 }
 .library .displayShelf > div > button:focus-visible { outline:3px solid #833313; outline-offset:7px }
-.displayShelf button em { font-size:clamp(.78rem,1.65vw,1.12rem); letter-spacing:0 }
-.displayShelf button svg { width:52%; margin:5% auto }
-.displayShelf > div::before {
-  content:""; position:absolute; z-index:1; top:-4px; right:15%; width:8%; height:11%; background:#d8a548;
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%); pointer-events:none;
-}
-.displayShelf > div:has(dialog[open])::before { visibility:hidden }
+.displayShelf button em { font-size:clamp(.76rem,1.65vw,1.12rem); letter-spacing:0 }
+.displayShelf .cover-art { width:78%; margin:auto; flex-shrink:1; min-height:0 }
 @media(max-width:570px) {
   .displayShelf > div { width:42% }
-  .displayShelf:has(:global(#bonus):not([hidden])) { row-gap:3rem }
-  .displayShelf:has(:global(#bonus):not([hidden])) > div { width:42% }
-  .displayShelf:has(:global(#bonus):not([hidden]))::before {
+  .displayShelf:has(:global(#bonus)) { row-gap:3rem }
+  .displayShelf:has(:global(#bonus)) > div { width:42% }
+  .displayShelf:has(:global(#bonus))::before {
     content:""; position:absolute; top:calc(50% - 1.5rem); width:100%; height:1rem;
     background:#794828; border-top:3px solid #bf8a56; box-shadow:0 6px 10px #69472e55;
   }

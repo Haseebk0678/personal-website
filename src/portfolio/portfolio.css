@@ -1,0 +1,623 @@
+.hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem clamp(1rem, 2vw, 1.75rem);
+	margin-top: clamp(1.25rem, 2.8vw, 2rem);
+}
+.hero-actions a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin: 0;
+}
+.hero-actions a:last-child {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 0.3em;
+}
+.hero-actions a:last-child:hover {
+	color: var(--accent);
+}
+header nav {
+	grid-column: 2;
+	grid-row: 1;
+}
+.browser-bar i {
+	width: 0.5rem;
+	aspect-ratio: 1;
+	background: #ff946e;
+	box-shadow:
+		13px 0 #f7d686,
+		26px 0 #9bc5b4;
+	border-radius: 50%;
+}
+.desk-tools button {
+	background: transparent;
+	color: inherit;
+	padding: 0.5rem 0;
+	margin: 0;
+	min-height: 44px;
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.shelf > div > button {
+	position: relative;
+}
+.night .volumes i {
+	border-right: 8px double #e6be8a;
+}
+#reading-room main nav {
+	justify-content: space-between;
+}
+#reading-room main nav a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+}
+#reading-room main nav a:hover {
+	color: var(--accent);
+}
+:root {
+	--accent: #b4371c;
+	--paper: #f7f5ef;
+	--sky: #7eb6ce;
+	--horizon: #ffe6b3;
+	--stone: #546e79;
+	--far: #284153;
+}
+body:has([data-scene="night"]) {
+	--paper: #121a2b;
+	--accent: #ff916d;
+	--sky: #111933;
+	--horizon: #957698;
+	--stone: #242642;
+	--far: #111729;
+	color: #fff7e5;
+}
+#home {
+	background: var(--paper);
+}
+[data-scene="night"] :is(p, .impact, .role) {
+	color: #d3d9df;
+}
+[data-scene="night"] .impact strong {
+	color: #b5dfcc;
+}
+[data-scene="night"] :is(section, footer, #projects, .timeline) {
+	border-color: #41495a;
+}
+[data-scene="night"] :is(.jump, #reset) {
+	background: #f6e7c9;
+	color: #141d31;
+}
+[data-scene="night"] :is(.jump, #reset):hover {
+	background: #ff9876;
+}
+[data-scene="night"] :focus-visible {
+	outline-color: #ffb480;
+}
+[data-scene="night"]
+	:is(header, footer, #about, #projects, #books, .index)
+	a:not(.shelf a):hover {
+	color: var(--accent);
+}
+#home h1 i,
+.flow {
+	color: var(--accent);
+}
+header {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: clamp(1rem, 3vw, 3rem);
+}
+header :where(a),
+.library-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+header .logo {
+	display: block;
+	min-height: 0;
+	width: fit-content;
+}
+header .theme-switch {
+	grid-column: 3;
+}
+button.theme-switch {
+	--track-width: 52px;
+	--thumb: 26px;
+	--inset: 3px;
+	display: grid;
+	place-items: center;
+	min-height: 44px;
+	background: transparent;
+	margin: 0;
+	padding: 0;
+}
+.theme-switch span {
+	display: flex;
+	width: var(--track-width);
+	padding: var(--inset);
+	border-radius: 100vw;
+	background: #81837e;
+	box-shadow: inset 0 1px 3px #16161026;
+}
+.theme-switch svg {
+	width: var(--thumb);
+	height: var(--thumb);
+	padding: 5px;
+	color: #c45311;
+	background: white;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px #10162d40;
+}
+.theme-switch:where([aria-checked="true"]) span {
+	background: #34c759;
+}
+.theme-switch:where([aria-checked="true"]) svg {
+	color: #263454;
+	transform: translateX(
+		calc(var(--track-width) - var(--thumb) - 2 * var(--inset))
+	);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.theme-switch svg {
+		transition: transform 200ms ease-out;
+	}
+	.theme-switch span {
+		transition: background-color 200ms ease-out;
+	}
+}
+@media (max-width: 760px) {
+	header {
+		grid-template-columns: 1fr auto;
+		gap: 0.3rem;
+		padding: 1rem 0;
+		align-items: center;
+	}
+	header nav {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		justify-content: space-between;
+	}
+	header .theme-switch {
+		grid-column: 2;
+	}
+	.hero {
+		padding-block: 2rem;
+	}
+}
+@media (max-width: 380px) {
+	.hero .jump {
+		padding-inline: 1rem;
+		font-size: 0.93rem;
+	}
+	.hero small {
+		font-size: 0.73rem;
+		letter-spacing: 0.04em;
+	}
+}
+.flight-trail {
+	display: none;
+}
+@media (min-width: 1050px) {
+	.flight-trail {
+		display: block;
+		position: absolute;
+		width: 65%;
+		right: 104%;
+		bottom: 2%;
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-dasharray: 4 7;
+		opacity: 0.65;
+		pointer-events: none;
+	}
+}
+.portrait {
+	position: relative;
+	perspective: 1000px;
+	text-align: center;
+}
+.portrait .flip {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	color: #241f19;
+	border-radius: 0;
+}
+.photo-sheet {
+	display: block;
+	position: relative;
+	transform-style: preserve-3d;
+}
+.portrait img,
+.postcard {
+	backface-visibility: hidden;
+}
+.postcard {
+	display: grid;
+	align-content: center;
+	gap: 1em;
+	position: absolute;
+	inset: 0;
+	color: #373527;
+	font:
+		italic clamp(1rem, 1.9vw, 1.7rem) / 1.5 Georgia,
+		serif;
+	padding: 10%;
+	background: repeating-linear-gradient(#fff9e9 0 1.45em, #dde1d6 1.45em 1.5em);
+	transform: rotateY(180deg);
+}
+.portrait:has([aria-pressed="true"]) .photo-sheet {
+	transform: rotateY(180deg);
+}
+.postmark {
+	position: absolute;
+	top: -10%;
+	right: -12%;
+	width: 28%;
+	transform: rotate(14deg);
+	color: #a13d25;
+	font: bold 10px monospace;
+	letter-spacing: 2px;
+}
+[data-scene="night"] .postmark {
+	color: #da5a37;
+}
+.flip-caption {
+	position: absolute;
+	right: 1%;
+	top: 100%;
+	height: 9%;
+	display: flex;
+	gap: 0.35em;
+	align-items: center;
+	font:
+		italic clamp(0.8rem, 1.3vw, 1.05rem) Georgia,
+		serif;
+}
+.flip-caption svg {
+	width: 1.1em;
+}
+.flip:is(:hover, :focus-visible) .flip-caption {
+	color: #a13d25;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.flip-caption svg {
+		transition: transform 350ms ease;
+	}
+	.flip:is(:hover, :focus-visible) .flip-caption svg {
+		transform: rotate(65deg);
+	}
+	figure:has(.launch:is(:hover, :focus-visible)) .flight-trail {
+		animation: trace-route 1s linear;
+	}
+	@keyframes trace-route {
+		to {
+			stroke-dashoffset: -44;
+		}
+	}
+}
+#roam {
+	gap: clamp(1.5rem, 5vw, 4rem);
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+}
+#roam h2 {
+	font:
+		italic clamp(3rem, 6vw, 5.25rem) / 1 Georgia,
+		serif;
+	margin-top: 0.8rem;
+}
+#roam .stack,
+.caption,
+.desk-tools {
+	font: 0.8rem / 1.5 monospace;
+}
+.browser-bar {
+	display: flex;
+	align-items: center;
+	gap: 2.25rem;
+	padding: 0.8rem 1rem;
+	background: #222b3c;
+	color: #fff4da;
+	font: 0.8rem monospace;
+	border-radius: 0.65rem 0.65rem 0 0;
+}
+.screen {
+	position: relative;
+}
+.screen img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+}
+.screen img,
+.screen video {
+	border-radius: 0 0 0.65rem 0.65rem;
+}
+.screen .play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	margin: 0;
+	white-space: nowrap;
+	box-shadow: 0 0 0 6px #fffc;
+	background: #ad331a;
+}
+.screen .play:hover {
+	background: #872409;
+}
+.caption {
+	margin-top: 0.7rem;
+}
+@media (max-width: 760px) {
+	#roam {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.desk-tools {
+	display: flex;
+	gap: 1.25rem;
+	align-items: center;
+	justify-content: space-between;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.desk-tools span {
+	margin-right: auto;
+}
+@media (max-width: 480px) {
+	.desk-tools span {
+		display: none;
+	}
+}
+.sky-top {
+	stop-color: var(--sky);
+}
+.sky-bottom {
+	stop-color: var(--horizon);
+}
+.building {
+	fill: var(--stone);
+}
+.skyline {
+	fill: var(--far);
+}
+.night .moon {
+	width: 10%;
+	aspect-ratio: 1;
+	top: 19.12%;
+	left: 69.375%;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	min-width: 40px;
+}
+.night [hidden] {
+	display: none;
+}
+.night :is(.volumes, .tiles, .tea, .paper) {
+	filter: drop-shadow(
+		calc(2px + var(--intensity) * 5px) 5px 3px
+			rgb(21 10 12 / calc(0.2 + var(--intensity) * 0.35))
+	);
+}
+.night .tea:hover svg {
+	transform: rotate(-8deg);
+}
+.night .volumes i::before {
+	content: "";
+	display: block;
+	width: 6%;
+	height: 100%;
+	margin-left: 12%;
+	border-inline: 2px solid #ffe7ac99;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.photo-sheet {
+		transition: transform 0.6s;
+	}
+
+	.night[data-paused="false"] .buildings {
+		transform: translateX(var(--shift, 0px));
+		transition: transform 0.4s ease-out;
+	}
+	.night[data-paused="false"] .steam {
+		animation: rise 3s ease-in-out infinite;
+	}
+	.night[data-paused="false"] .airliner {
+		animation: cross 26s linear infinite;
+	}
+	.night[data-paused="false"] .traffic {
+		animation: cross 8s linear infinite;
+	}
+	.night[data-paused="false"] .birds,
+	.night[data-paused="false"] .cloud {
+		animation: drift 19s ease-in-out infinite alternate;
+	}
+	.night[data-paused="false"] .curtain {
+		animation: sway 7s ease-in-out infinite alternate;
+		transform-origin: top right;
+	}
+	.night[data-paused="false"] .tower:nth-child(3n) rect:last-child {
+		animation: windows 9s steps(3) infinite alternate;
+	}
+	.night[data-paused="false"] .tower:nth-child(5n) rect:last-child {
+		animation: windows 6s steps(2) infinite alternate-reverse;
+	}
+	.night .paper[aria-pressed="true"] svg[data-folding="false"] {
+		animation: launch-dart 2.1s ease-in-out;
+	}
+	.night .paper:has([data-folding="false"]) {
+		z-index: 1;
+	}
+	.night[data-paused="true"]
+		.paper[aria-pressed="true"]
+		svg[data-folding="false"] {
+		animation: none;
+	}
+	@keyframes rise {
+		50% {
+			transform: translate(1px, -2px);
+			opacity: 0.45;
+		}
+	}
+	@keyframes cross {
+		from {
+			transform: translateX(-45px);
+		}
+		to {
+			transform: translateX(860px);
+		}
+	}
+	@keyframes drift {
+		to {
+			transform: translateX(65px);
+		}
+	}
+	@keyframes sway {
+		to {
+			transform: skew(-4deg);
+		}
+	}
+	@keyframes windows {
+		from {
+			opacity: 0.17;
+		}
+		to {
+			opacity: 0.7;
+		}
+	}
+	@keyframes launch-dart {
+		0%,
+		100% {
+			transform: none;
+		}
+		30% {
+			transform: translate(110%, -135%) rotate(15deg);
+		}
+		50% {
+			transform: translate(325%, -185%) rotate(35deg);
+			opacity: 1;
+		}
+		53% {
+			transform: translate(340%, -185%);
+			opacity: 0;
+		}
+		54% {
+			transform: translate(-240%, -100%);
+			opacity: 0;
+		}
+		65% {
+			transform: translate(-180%, -85%) rotate(45deg);
+			opacity: 1;
+		}
+	}
+}
+#reading-room:has([data-scene="night"]) {
+	background: radial-gradient(ellipse at 50% 0, #28334a, #121a2b);
+	color: #fff4d8;
+}
+#reading-room [data-scene="night"] h1 i {
+	color: var(--accent);
+}
+#reading-room [data-scene="night"] > p {
+	color: #eadbc2;
+}
+#reading-room [data-scene="night"] nav {
+	border-color: #52586a;
+}
+#books .shelf {
+	position: relative;
+	flex-wrap: nowrap;
+	padding: 0 3%;
+	justify-content: center;
+	gap: 2px;
+	border-bottom-color: #854829;
+	box-shadow:
+		0 4px #512e20,
+		0 12px 16px #39251138;
+}
+#books .shelf::before {
+	content: "";
+	width: 5%;
+	height: 8rem;
+	border-radius: 100% 0 0;
+	background: linear-gradient(90deg, #7d3822, #c1633a);
+	box-shadow: inset -4px 0 #6e2816;
+}
+#books .shelf > div > button {
+	display: block;
+}
+#books .shelf .shelf-art {
+	order: 1;
+	align-self: end;
+	width: min(42%, 15rem);
+	height: auto;
+	stroke: none;
+	flex-shrink: 1;
+	min-width: 0;
+}
+.ribbon {
+	position: absolute;
+	top: -4px;
+	right: 15%;
+	width: clamp(12px, 9%, 24px);
+	height: 12%;
+	background: linear-gradient(90deg, #c08835, #ffcf70);
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+	touch-action: none;
+	cursor: grab;
+}
+.shelf > div > button:is(:hover, :focus-visible) .ribbon {
+	transform: scaleY(1.3);
+	transform-origin: top;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.ribbon {
+		transition: transform 0.3s;
+	}
+	.shelf > div > button:is(:hover, :focus-visible) {
+		transform: perspective(900px) translateY(-10px) rotate(-3deg)
+			rotateY(-10deg);
+	}
+	.shelf dialog[open] .page::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		transform-origin: left;
+		background: linear-gradient(90deg, #c5b49b, #fffbee 13%, #f4edd7);
+		animation: turn-page 0.65s 0.78s both;
+		pointer-events: none;
+	}
+	@keyframes turn-page {
+		from {
+			transform: perspective(800px) rotateY(0);
+		}
+		to {
+			transform: perspective(800px) rotateY(-179deg);
+			opacity: 0;
+		}
+	}
+}
+@media (max-width: 480px) {
+	#reading-room main nav > i {
+		display: none;
+	}
+	#books .shelf > div > button {
+		width: clamp(2.75rem, 13vw, 3.4rem);
+	}
+	#books .shelf::before {
+		height: 5rem;
+	}
+}

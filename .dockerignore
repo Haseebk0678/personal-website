@@ -1,7 +1,15 @@
 *
-!index.html
+!src/
+src/*
+!src/pages/
+!src/pages/*.html
 !assets/
 !assets/**
+!reviews/
+!reviews/**
+!scripts/
+scripts/*
+!scripts/preview.mjs
+!scripts/pages.mjs
 **/.DS_Store
 assets/*.map
-!books.html

@@ -18,6 +18,13 @@ jobs:
       - run: npm run typecheck && npm run lint && npm audit --audit-level=high
       - run: npx playwright install --with-deps chromium
       - run: npm run build && git diff --exit-code -- assets/app.js assets/app.css
+      - name: Build the site as GitHub Pages does
+        uses: actions/jekyll-build-pages@v1
+      - name: Compare the published pages with the offline preview
+        run: |
+          for page in index.html books.html 404.html; do
+            diff -u "preview/$page" "_site/$page"
+          done
       - run: docker build -t portfolio .
       - name: Start nginx and wait for the portfolio
         run: |
@@ -27,6 +34,10 @@ jobs:
         run: npm test
         env:
           BASE_URL: http://127.0.0.1:8080
+      - name: Measure mobile performance
+        run: |
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:8080/ --only-categories=performance --chrome-flags="--headless" --quiet --output=json --output-path="$RUNNER_TEMP/lighthouse.json"
+          node scripts/ci/performance.mjs "$RUNNER_TEMP/lighthouse.json"
       - name: Package interactive site and screenshots
         run: |
           cp test-results/*/*.png preview/
@@ -62,6 +73,8 @@ jobs:
           id=$(gh api "$comments" --paginate --jq '.[] | select(.user.login=="github-actions[bot]" and (.body | startswith("<!-- portfolio-preview -->"))) | .id' | head -1)
           body="<!-- portfolio-preview -->
           **JavaScript line coverage · $COVERAGE%** for \`${HEAD_SHA:0:7}\`
+
+          [Open the isolated website preview](https://haseebk0678.github.io/personal-website/reviews/?commit=$HEAD_SHA)
 
           [Download the interactive preview and screenshots]($PREVIEW)
 

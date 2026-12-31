@@ -1,0 +1,11 @@
+# Reserve the homepage for src/pages/index.html.
+readme_index:
+  enabled: false
+exclude:
+  - README.md
+  - AGENTS.md
+  - node_modules
+  - preview
+  - test-results
+  - tests
+  - scripts

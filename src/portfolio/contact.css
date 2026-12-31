@@ -1,0 +1,84 @@
+#contact {
+	grid-template-columns: 2fr 3fr;
+	align-items: start;
+}
+.address {
+	display: flex;
+	width: fit-content;
+	align-items: center;
+	position: relative;
+}
+.address a {
+	font-size: clamp(1rem, 2vw, 1.65rem);
+	letter-spacing: -0.025em;
+}
+.address button {
+	width: 44px;
+	height: 44px;
+	padding: 0.75rem;
+	margin: 0;
+	background: none;
+	color: inherit;
+}
+.address button:hover {
+	color: var(--accent);
+}
+.address [role="status"] {
+	position: absolute;
+	right: 0;
+	bottom: 100%;
+	color: var(--accent);
+	font-size: 0.875rem;
+}
+#contact nav {
+	margin-top: 0.75rem;
+}
+#contact nav a {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+}
+.to-top {
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: end;
+	display: grid;
+	place-items: center;
+	gap: 0.5rem;
+	font:
+		italic 1rem Georgia,
+		serif;
+}
+#contact > div {
+	grid-row: 1;
+	grid-column: 2;
+	justify-self: start;
+}
+.to-top svg {
+	width: 2rem;
+	transform: rotate(-25deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.to-top svg {
+		transition: transform 0.3s ease-out;
+	}
+	.to-top:hover svg,
+	.to-top:focus-visible svg {
+		transform: translateY(-5px) rotate(-35deg);
+	}
+}
+@media (max-width: 850px) {
+	#contact {
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 1.5rem 0;
+	}
+	#contact > div {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		justify-self: stretch;
+	}
+	.to-top {
+		font-size: 0.875rem;
+	}
+}

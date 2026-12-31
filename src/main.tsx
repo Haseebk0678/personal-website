@@ -1,72 +1,17 @@
-import { PaperMap, Sculpture, NightDesk } from "./Scenes";
+import { Contact } from "./portfolio/Contact";
+import { PaperMap, Desk } from "./Scenes";
 import "./style.css";
+import "./portfolio/portfolio.css";
+import { Experience } from "./portfolio/Career";
+import { Portrait, Roam } from "./portfolio/Featured";
+import { ThemeSwitch, useTheme } from "./portfolio/Theme";
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import Bookshelf, { Library, readUnlock } from "./Bookshelf";
 import ChessPuzzle from "./ChessPuzzle";
 
-function Experience() {
-	return (
-		<section id="work">
-			<div className="index">
-				<h2>Experience</h2>
-				<a href="assets/docs/resume.pdf">Full résumé ↗</a>
-				<Sculpture />
-			</div>
-			<div className="timeline">
-				<div>
-					<h3>Bloomberg</h3>
-					<p className="role">Software engineer · March 2024 – present</p>
-					<ul className="impact">
-						<li>
-							<strong>Database migration.</strong> I led a Cassandra schema
-							migration with no downtime. The new design cut p99 read latency by
-							92% on the client-facing table.
-						</li>
-						<li>
-							<strong>API performance.</strong> I batched requests and processed
-							them in parallel. The API could then handle about 2 million
-							securities per request, up from 500,000.
-						</li>
-						<li>
-							<strong>Search indexing.</strong> I grouped Solr updates into
-							batches so the system could process two to three times as many
-							updates per second.
-						</li>
-					</ul>
-				</div>
-				<div>
-					<h3>Haven Technologies</h3>
-					<p className="role">Full-stack developer intern · Jun – Aug 2022</p>
-					<p>
-						I split a REST endpoint into smaller components, cutting response
-						time by about 13%.
-					</p>
-				</div>
-				<div>
-					<h3>CVS Aetna</h3>
-					<p className="role">Software engineering intern · Jan 2022</p>
-					<p>
-						I built a Python risk engine that reduced false high-priority alerts
-						by about 40%.
-					</p>
-				</div>
-				<div>
-					<h3>Haven Life</h3>
-					<p className="role">
-						Full-stack software engineering intern · Jan 2021
-					</p>
-					<p>
-						I connected our onboarding site to an API so new hire information
-						stayed up to date automatically.
-					</p>
-				</div>
-			</div>
-		</section>
-	);
-}
-
 function Portfolio() {
+	const { theme, toggle } = useTheme();
 	const [reward, setReward] = useState<HTMLButtonElement | null>(null);
 	const [unlocked, setUnlocked] = useState(readUnlock);
 	function updateReward(egg: HTMLButtonElement | null) {
@@ -80,12 +25,12 @@ function Portfolio() {
 		}
 	}
 	return (
-		<>
-			{" "}
+		<div data-scene={theme}>
 			<header>
 				<a className="logo" href="#home">
 					Haseeb Khan<span>.</span>
 				</a>
+				<ThemeSwitch theme={theme} toggle={toggle} />
 				<nav aria-label="Main">
 					<a href="#work">Work</a>
 					<a href="#about">About</a>
@@ -106,44 +51,35 @@ function Portfolio() {
 							At Bloomberg, I work on how we store, search and retrieve
 							financial data.
 						</p>
-						<a className="jump" href="#work">
-							Explore my work ↓
-						</a>
+						<div className="hero-actions">
+							<a className="jump" href="#work">
+								Explore my work ↓
+							</a>
+							<a href="assets/docs/resume.pdf">Résumé ↗</a>
+						</div>
 					</div>
 					<figure>
-						<img
-							src="assets/images/portrait.png"
-							alt="Haseeb Khan"
-							width="800"
-							height="800"
-						/>
+						<svg
+							className="flight-trail"
+							aria-hidden="true"
+							viewBox="0 0 280 120"
+						>
+							<path d="M3 20C51 4 143 44 131 76C119 110 78 68 118 49C165 26 205 174 278 55" />
+						</svg>
+						<Portrait />
 						<PaperMap />
 					</figure>
 				</section>
 				<Experience />
 				<aside id="projects" aria-label="Side projects">
-					<strong>Side projects</strong>
+					<Roam />
+					<strong>Earlier projects</strong>
 					<a href="https://github.com/Haseebk0678/CISC-4900">
 						Face mask detection ↗
 					</a>
 					<a href="https://github.com/Haseebk0678/codepath-project">
 						Memory game ↗
 					</a>
-					<div className="roam" id="roam">
-						<div>
-							<h3>Roam</h3>
-							<p id="roam-description">
-								I built Roam to plan trips around airfare and time off.
-								In this silent demo, I explore routes on a globe, compare
-								return dates for Japan, check fare history and find a
-								break around federal holidays. All fares are sample data.
-							</p>
-							<a href="assets/video/roam-tour.webm" download>Download walkthrough ↓</a>
-						</div>
-						<video controls muted playsInline preload="none"
-							aria-label="Roam dashboard walkthrough" aria-describedby="roam-description"
-							poster="assets/images/roam-cover.jpg" src="assets/video/roam-tour.webm" />
-					</div>
 				</aside>
 				<section id="about">
 					<h2>
@@ -152,36 +88,20 @@ function Portfolio() {
 					<p>
 						I’m based in New York. I studied computer science at Brooklyn
 						College, where I co-founded the Macaulay Computer Science Club.
-						Outside work, I’m into <a href="#chess">chess</a>, reading and
-						origami.
+						Outside work, I’m into <a href="#chess">chess</a>,{" "}
+						<a href="books.html">reading</a> and <a href="#origami">origami</a>.
 					</p>
 				</section>
-				<NightDesk />
+				<Desk theme={theme} />
 				<Bookshelf reward={reward} unlocked={unlocked} />
 				<ChessPuzzle onReward={updateReward} />
 			</main>
-			<footer id="contact">
-				<h2>
-					Say <i>hello.</i>
-				</h2>
-				<div>
-					<a href="mailto:haseebkhan0678@gmail.com">
-						haseebkhan0678@gmail.com ↗
-					</a>
-					<nav aria-label="More links">
-						<a href="https://github.com/Haseebk0678">GitHub ↗</a>
-						<a href="https://www.linkedin.com/in/haseeb-khan0678/">
-							LinkedIn ↗
-						</a>
-						<a href="./assets/docs/resume.pdf">Résumé ↗</a>
-					</nav>
-				</div>
-			</footer>
-		</>
+			<Contact />
+		</div>
 	);
 }
 const root = document.getElementById("root");
 if (root)
 	createRoot(root).render(
-		location.pathname.endsWith("/books.html") ? <Library /> : <Portfolio />,
+		document.body.id === "reading-room" ? <Library /> : <Portfolio />,
 	);
