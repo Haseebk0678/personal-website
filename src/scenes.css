@@ -94,15 +94,12 @@
 	transform: skew(-14deg);
 	box-shadow: 0 6px #281c25;
 }
-.tiles b {
+.tiles svg {
 	position: absolute;
-	bottom: 20%;
-	color: white;
-	font:
-		min(9vw, 120px) / 1 Georgia,
-		serif;
+	bottom: 14%;
+	width: 33%;
 	transform: skew(14deg);
-	text-shadow: 0 2px 5px black;
+	filter: drop-shadow(2px 4px 2px #241c28aa);
 }
 .tea svg {
 	width: 100%;
@@ -123,7 +120,7 @@
 		animation: stream 2.4s linear 2;
 	}
 	@supports (animation-timeline: view()) {
-		.flow {
+		#work {
 			view-timeline: --data;
 		}
 		.flow .pulse {
@@ -183,6 +180,11 @@
 	box-shadow: 0 2px 4px #40250e18;
 }
 #flight-map {
+	display: none;
+	max-width: none;
+	margin: auto;
+	text-align: left;
+	color: #24201b;
 	width: min(90vw, 420px);
 	overflow: visible;
 	background: transparent;
@@ -215,6 +217,9 @@
 		repeating-linear-gradient(#99856816 0 1px, transparent 1px 20px),
 		repeating-linear-gradient(90deg, #99856816 0 1px, transparent 1px 20px),
 		#faf5e7;
+}
+#flight-map[open] {
+	display: block;
 }
 #flight-map::backdrop {
 	background: #211a124f;
@@ -298,17 +303,17 @@
 				display 1050ms allow-discrete,
 				overlay 1050ms allow-discrete;
 		}
-		#flight-map:popover-open {
+		#flight-map[open] {
 			transform: none;
 			transition-delay: 0s;
 		}
-		#flight-map:not(:popover-open) {
+		#flight-map:not([open]) {
 			pointer-events: none;
 		}
 		.launch svg {
 			transition: opacity 0s 1050ms;
 		}
-		.launch:has(+ :popover-open) svg {
+		.launch:has(+ [open]) svg {
 			opacity: 0;
 			transition-delay: 0s;
 		}
@@ -353,12 +358,12 @@
 			--open: polygon(100% 0, 50% 100%, 100% 100%);
 			--stagger: 130ms;
 		}
-		:popover-open .map-plane i {
+		[open] .map-plane i {
 			clip-path: var(--open);
 			background-color: #fff5df;
 			transition-delay: calc(300ms + var(--stagger)), 470ms;
 		}
-		:popover-open .map-plane i:nth-child(even) {
+		[open] .map-plane i:nth-child(even) {
 			background-color: #e6d2af;
 		}
 		.itinerary {
@@ -366,28 +371,28 @@
 			transition: opacity 130ms;
 			pointer-events: none;
 		}
-		:popover-open .itinerary {
+		[open] .itinerary {
 			opacity: 1;
 			transition: opacity 200ms 820ms;
 			pointer-events: auto;
 		}
-		:popover-open .map-plane {
+		[open] .map-plane {
 			opacity: 0;
 			transition: opacity 100ms 1000ms;
 		}
 		@starting-style {
-			:popover-open .map-plane i,
-			:popover-open .map-plane i:nth-child(even) {
+			[open] .map-plane i,
+			[open] .map-plane i:nth-child(even) {
 				clip-path: var(--closed);
 				background-color: var(--ink);
 			}
-			#flight-map:popover-open {
+			#flight-map[open] {
 				transform: var(--origin);
 			}
-			:popover-open .map-plane {
+			[open] .map-plane {
 				opacity: 1;
 			}
-			:popover-open .itinerary {
+			[open] .itinerary {
 				opacity: 0;
 			}
 		}
@@ -434,4 +439,61 @@
 	.dimmer {
 		left: 5%;
 	}
+}
+
+#origami {
+	scroll-margin-block: min(40vh, 24rem);
+}
+#desk [data-hint]::after {
+	content: attr(data-hint);
+	position: absolute;
+	bottom: calc(100% + 0.4rem);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 1;
+	border-radius: 0.25rem;
+	padding: 0.25em 0.55em;
+	background: #fffaeb;
+	color: #242133;
+	box-shadow: 0 2px 6px #1a142755;
+	font: 600 clamp(0.65rem, 1.2vw, 0.9rem)/1.25 "Helvetica Neue", Arial, sans-serif;
+	pointer-events: none;
+	visibility: hidden;
+}
+#desk .tiles::after {
+	bottom: calc(140% + 0.35rem);
+	transform: translateX(-50%) skew(14deg);
+}
+#desk .volumes::after {
+	transform: translateX(-50%) rotate(4deg);
+}
+#desk .dimmer::after {
+	left: 60%;
+}
+@media (max-width: 620px) {
+	#desk :is(.light, .dimmer)::after {
+		bottom: 100%;
+	}
+	#desk .moon::after {
+		top: 50%;
+		left: auto;
+		right: 100%;
+		bottom: auto;
+		transform: translateY(-50%);
+	}
+	#desk .light::after {
+		left: 65%;
+	}
+}
+#desk[data-labels="true"] [data-hint]::after,
+#desk [data-hint]:focus-visible::after {
+	visibility: visible;
+}
+@media (hover: hover) {
+	#desk [data-hint]:hover::after {
+		visibility: visible;
+	}
+}
+#desk .paper:has([data-folding="true"])::after {
+	visibility: hidden;
 }

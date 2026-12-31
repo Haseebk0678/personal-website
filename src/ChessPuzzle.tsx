@@ -1,4 +1,6 @@
 import { useState, useRef, useLayoutEffect } from "react";
+import "./portfolio/chess.css";
+
 const initial: Record<string, string> = {
 	e1: "♖",
 	g1: "♔",
@@ -19,10 +21,48 @@ const moves: Record<string, string[]> = {
 	g1: "f1 f2 g2 h2 h1".split(" "),
 };
 
-const squares = Array.from(
-	{ length: 64 },
-	(_, i) => "abcdefgh"[i % 8] + (8 - Math.floor(i / 8)),
-);
+const files = Array.from("abcdefgh");
+const ranks = files.map((_, row) => String(files.length - row));
+const squares = ranks.flatMap((rank) => files.map((file) => file + rank));
+const dragThresholdPx = 5;
+const shellMessages = [
+	"The shell cracked! Two more hits.",
+	"One more hit!",
+	"Nice, you found the secret Easter egg!",
+];
+const shakeMs = 180;
+const arrows: Record<string, [number, number]> = {
+	ArrowLeft: [-1, 0],
+	ArrowRight: [1, 0],
+	ArrowUp: [0, -1],
+	ArrowDown: [0, 1],
+};
+
+function Piece({ piece }: { piece: string }) {
+	const white = piece === "♖" || piece === "♔";
+	return (
+		<svg
+			aria-hidden="true"
+			viewBox="0 0 40 40"
+			className={white ? "drag white-piece" : "black-piece"}
+		>
+			{piece === "♖" ? (
+				<path d="M7 5h6v6h4V5h6v6h4V5h6v11l-5 4v9l4 3v4H8v-4l4-3v-9l-5-4z M8 16h24 M12 20h16 M12 29h16 M9 32h22" />
+			) : piece === "♟" ? (
+				<path d="M8 35v-3q0-3 4-5c-4-6-1-11 4-13a6 6 0 1 1 8 0c5 2 8 7 4 13q4 2 4 5v3Z" />
+			) : (
+				<>
+					<path d="M20 3v10 M15 7h10 M10 27C-1 15 9 10 16 16Q20 7 24 16C31 10 41 15 30 27L32 35Q20 38 8 35Z" />
+					<path
+						d="M16 16l4 8 4-8 M10 27Q20 23 30 27 M9 31Q20 27 31 31"
+						fill="none"
+						stroke={white ? undefined : "#eee1bc"}
+					/>
+				</>
+			)}
+		</svg>
+	);
+}
 
 export default function ChessPuzzle({
 	onReward,
@@ -44,7 +84,7 @@ export default function ChessPuzzle({
 	const reward = useRef<HTMLAnchorElement>(null);
 	const solved = position.e8 === "♖";
 	const done = position !== initial;
-	const cracked = hits === 3;
+	const cracked = hits === shellMessages.length;
 	useLayoutEffect(() => {
 		if (solved)
 			(cracked ? reward : egg).current?.focus({ preventScroll: true });
@@ -54,7 +94,10 @@ export default function ChessPuzzle({
 		if (done) return;
 		if (moves[square]) {
 			select(square);
-			setMessage(`${names[initial[square]]} selected. Choose a marked square.`);
+			const piece = names[initial[square]];
+			setMessage(
+				`${piece[0].toUpperCase()}${piece.slice(1)} selected. Choose a marked square.`,
+			);
 		} else if (moves[selected]?.includes(square)) {
 			setPosition({
 				...initial,
@@ -71,6 +114,36 @@ export default function ChessPuzzle({
 			setMessage(
 				selected ? "Choose a marked square." : "Pick a white piece first.",
 			);
+	}
+	function navigate(
+		event: React.KeyboardEvent<HTMLButtonElement>,
+		square: string,
+	) {
+		const board = event.currentTarget.parentElement;
+		const focusSquare = (id: string) =>
+			board?.querySelector<HTMLButtonElement>(`[data-square="${id}"]`)?.focus();
+		if (event.key === "Escape" && selected) {
+			focusSquare(selected);
+			select("");
+			setMessage("");
+			return;
+		}
+		const direction = arrows[event.key];
+		if (!direction || event.altKey || event.metaKey || event.ctrlKey) return;
+		event.preventDefault();
+		const [dx, dy] = direction;
+		let file = files.indexOf(square[0]) + dx;
+		let rank = ranks.indexOf(square[1]) + dy;
+		// Skip unavailable cells and stop at the edge of this rank or file.
+		while (files[file] && ranks[rank]) {
+			const next = files[file] + ranks[rank];
+			if (moves[next] || moves[selected]?.includes(next)) {
+				focusSquare(next);
+				return;
+			}
+			file += dx;
+			rank += dy;
+		}
 	}
 	function start(event: React.PointerEvent<HTMLButtonElement>) {
 		if (event.button !== 0 || drag.current) return;
@@ -90,7 +163,7 @@ export default function ChessPuzzle({
 		if (current?.id !== event.pointerId) return;
 		const dx = event.clientX - current.x,
 			dy = event.clientY - current.y;
-		if (Math.hypot(dx, dy) > 5) current.moving = true;
+		if (Math.hypot(dx, dy) > dragThresholdPx) current.moving = true;
 		if (current.moving)
 			(current.cell.firstElementChild as SVGElement).style.transform =
 				`translate(${dx}px,${dy}px)`;
@@ -119,20 +192,14 @@ export default function ChessPuzzle({
 		if (!egg.current) return;
 		const next = hits + 1;
 		setHits(next);
-		setMessage(
-			[
-				"The shell cracked! Two more hits.",
-				"One more hit!",
-				"Nice, you found the secret Easter egg!",
-			][hits],
-		);
-		if (next === 3) {
+		setMessage(shellMessages[hits]);
+		if (next === shellMessages.length) {
 			for (const animation of egg.current.getAnimations()) animation.cancel();
 			onReward(egg.current);
 		} else if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 			egg.current.animate(
 				{ rotate: ["0deg", "-9deg", "7deg", "-3deg", "0deg"] },
-				180,
+				shakeMs,
 			);
 		}
 	}
@@ -142,22 +209,53 @@ export default function ChessPuzzle({
 				<h2>
 					Mate in <i>one.</i>
 				</h2>
-				<p>
-					White to move. Drag a white piece or tap it and then its destination.
-				</p>
 				<p id="result" role="status">
-					{message}
+					{message || (
+						<>
+							<span className="tap-help">
+								White to move. Drag a piece or tap it, then choose a square.
+							</span>
+							<span className="board-help">
+								White to move. Use arrows to move, Enter to select and Esc to
+								cancel.
+							</span>
+						</>
+					)}
 				</p>
 				<a id="reward" href="#books" ref={reward} hidden={!cracked}>
 					See the secret book ↗
 				</a>
-				<button type="button" id="reset" onClick={reset}>
-					Reset puzzle
-				</button>
+				<div className="puzzle-actions">
+					<button
+						type="button"
+						disabled={done}
+						onClick={() =>
+							setMessage(
+								"Try the rook. The black king can’t get past its pawns.",
+							)
+						}
+					>
+						Hint
+					</button>
+					<button type="button" id="reset" onClick={reset}>
+						Reset puzzle
+					</button>
+				</div>
 			</div>
 			<div className="puzzle">
+				<div className="ranks" aria-hidden="true">
+					{ranks.map((rank) => (
+						<span key={rank}>{rank}</span>
+					))}
+				</div>
+				<div className="files" aria-hidden="true">
+					{files.map((file) => (
+						<span key={file}>{file}</span>
+					))}
+				</div>
 				<fieldset
 					id="board"
+					aria-describedby="result"
 					aria-label="Chess puzzle"
 					onPointerMove={move}
 					onPointerUp={release}
@@ -168,7 +266,7 @@ export default function ChessPuzzle({
 						const movable = !done && Boolean(moves[square]);
 						const target = moves[selected]?.includes(square);
 						const classes = [
-							(i + Math.floor(i / 8)) % 2 && "dark",
+							(i + Math.floor(i / files.length)) % 2 && "dark",
 							movable && "piece",
 							selected === square && "selected",
 							target && "target",
@@ -182,28 +280,16 @@ export default function ChessPuzzle({
 								data-square={square}
 								className={classes}
 								aria-label={[square, names[piece]].filter(Boolean).join(" ")}
+								aria-pressed={movable ? selected === square : undefined}
 								disabled={done || Boolean(piece && !movable)}
+								onKeyDown={(event) => navigate(event, square)}
 								tabIndex={movable || target ? 0 : -1}
 								onPointerDown={movable ? start : undefined}
 								onClick={(event) => {
 									if (!movable || event.detail === 0) play(square);
 								}}
 							>
-								{piece === "♖" || piece === "♔" ? (
-									<svg
-										aria-hidden="true"
-										viewBox="0 0 40 40"
-										className="drag white-piece"
-									>
-										{piece === "♖" ? (
-											<path d="M7 5h6v6h4V5h6v6h4V5h6v11l-5 4v9l4 3v4H8v-4l4-3v-9l-5-4z M8 16h24 M12 20h16 M12 29h16 M9 32h22" />
-										) : (
-											<path d="M20 3v10 M15 7h10 M10 27C-1 15 9 10 16 16Q20 7 24 16C31 10 41 15 30 27L32 35Q20 38 8 35z M16 16l4 8 4-8 M10 27Q20 23 30 27 M9 31Q20 27 31 31" />
-										)}
-									</svg>
-								) : (
-									piece
-								)}
+								{piece && <Piece piece={piece} />}
 							</button>
 						);
 					})}

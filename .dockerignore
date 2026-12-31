@@ -1,7 +1,11 @@
 *
 !index.html
+!404.html
 !assets/
 !assets/**
 **/.DS_Store
 assets/*.map
 !books.html
+
+!reviews/
+!reviews/**

@@ -1,0 +1,168 @@
+#work {
+	--role-inset: min(45vh, 21rem);
+}
+.index {
+	position: sticky;
+	top: 2rem;
+	align-self: start;
+}
+.index .resume {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: 0.6rem;
+}
+#work .flow {
+	margin-top: 1rem;
+	max-height: min(14rem, 32vh);
+}
+.role-controls {
+	max-width: 420px;
+	gap: 0.5rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid #8885;
+}
+.diagram-label {
+	margin-right: auto;
+	font: 0.78rem / 1.4 monospace;
+	letter-spacing: 0.045em;
+	text-transform: uppercase;
+}
+.diagram-label b {
+	color: var(--accent);
+	margin-right: 0.75rem;
+}
+.role-controls a {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid #8888;
+	border-radius: 50%;
+	font-size: 1.3rem;
+	line-height: 1;
+}
+.role-controls a[aria-disabled="true"] {
+	opacity: 0.4;
+	pointer-events: none;
+}
+.role-controls a[href]:hover {
+	text-decoration: none;
+	border-color: currentColor;
+}
+.timeline {
+	border-left: 1px solid #bcb7ac;
+	padding-left: 2rem;
+}
+.timeline,
+.timeline > div,
+.timeline h3 {
+	scroll-margin-top: var(--role-inset);
+}
+@media (min-width: 851px) and (min-height: 501px) {
+	.timeline > div:first-child {
+		--role-inset: 3rem;
+	}
+}
+.timeline > div {
+	position: relative;
+	outline-offset: 0.4rem;
+}
+.timeline > div + div {
+	margin-top: 3rem;
+}
+.timeline > div::before {
+	content: "";
+	position: absolute;
+	left: calc(-2rem - 6px);
+	top: 0.65rem;
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: #858b70;
+}
+.timeline > [data-active="true"]::before {
+	background: #f25332;
+	box-shadow: 0 0 0 5px #f2533220;
+}
+.role span {
+	display: inline-block;
+}
+.role span::before {
+	content: "· ";
+}
+@media (max-width: 850px), (max-height: 500px) {
+	#work {
+		--role-inset: 8rem;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+	}
+	#work .index {
+		top: 0;
+		z-index: 1;
+		background: var(--paper);
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		align-items: center;
+		column-gap: 0.5rem;
+		padding-block: 0.6rem;
+		border-bottom: 1px solid #8885;
+	}
+	.index h2 {
+		font-size: clamp(1.55rem, 6vw, 2rem);
+	}
+	.index .resume {
+		grid-row: 2;
+		margin: 0;
+		font-size: 0.95rem;
+	}
+	#work .flow {
+		grid-column: 2;
+		grid-row: 1 / 3;
+		margin: 0;
+		width: min(16vw, 8rem);
+	}
+	.role-controls {
+		grid-column: 3;
+		grid-row: 1 / 3;
+		padding: 0;
+		border: 0;
+	}
+	.diagram-label {
+		display: none;
+	}
+	.timeline {
+		padding-left: 1.5rem;
+	}
+	.timeline > div::before {
+		left: calc(-1.5rem - 6px);
+	}
+	.role span {
+		display: block;
+	}
+	.role span::before {
+		content: none;
+	}
+}
+@media (max-height: 500px) and (min-width: 540px) {
+	#work {
+		--role-inset: 5rem;
+	}
+	#work .index {
+		grid-template-columns: 1fr auto auto auto;
+		padding-block: 0.25rem;
+	}
+	.index h2,
+	.index .resume,
+	#work .flow,
+	.role-controls {
+		grid-row: 1;
+		grid-column: auto;
+	}
+	#work .flow {
+		width: 5rem;
+	}
+	.index h2 {
+		font-size: 1.6rem;
+	}
+}

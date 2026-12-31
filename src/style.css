@@ -11,8 +11,8 @@ header { justify-content: space-between; padding: 1.65rem 0 }
 nav { font-size: .97rem }
 a { color: inherit; text-decoration: none }
 :focus-visible { outline: 3px solid #ae3217; outline-offset: 5px }
-.logo { font-size: 1.3rem; font-weight: bold; letter-spacing: -.06em }
-span { color: #f25332 }
+.logo { font-size: 1.3rem; font-weight: bold; letter-spacing: -.04em }
+.logo span { color: #f25332 }
 section, footer {
   display: grid;
   grid-template-columns: 2fr 3fr;
@@ -24,13 +24,13 @@ section, footer {
 small, .role { font: .82rem/1.5 Menlo, monospace; text-transform: uppercase; letter-spacing: .06em }
 small::before { content:''; display:inline-block; width:.75rem; height:.75rem; background:#f25332; border-radius:50%; margin-right:.7rem }
 h1,h2,h3,p,figure { margin: 0 }
-h1,h2,h3 { line-height: 1; letter-spacing: -.065em; font-weight: 500 }
-h1 { font-size: min(10vw,8.25rem); margin: 1.5rem 0 }
-i { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.065em }
+h1,h2,h3 { line-height: 1.05; letter-spacing: -.04em; font-weight: 500 }
+h1 { letter-spacing:-.025em; font-size: min(10vw,8.25rem); margin: 1.65rem 0; line-height:.93 }
+i { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.04em }
 h2 { font-size: clamp(2rem,3.7vw,3.25rem) }
-h3 { font-size: clamp(1.4rem,2.1vw,1.8rem); letter-spacing: -.045em }
+h3 { font-size: clamp(1.4rem,2.1vw,1.8rem); letter-spacing: -.03em }
 p { max-width: 51ch; color: #44443d }
-p+p, footer nav { margin-top:1rem }
+p+p { margin-top:1rem }
 .hero p { max-width: 39ch; font-size: clamp(1rem,1.4vw,1.16rem) }
 .jump,button {
   display: inline-block; background:#1c1c1a; color:#fff; padding:.85rem 1.4rem;
@@ -38,148 +38,60 @@ p+p, footer nav { margin-top:1rem }
 }
 dialog form button { margin:0 }
 .jump:hover,button:hover { background:#ac3219; color:white; text-decoration:none }
-figure { position:relative; transform:rotate(3deg); margin-right:4%; padding: 3% 3% 9%; background:white; box-shadow:0 8px 28px #46311a22 }
+figure { position:relative; transform:rotate(1.5deg); margin-right:4%; padding: 3% 3% 9%; background:white; box-shadow:0 8px 28px #46311a22 }
 img { display:block; width:100%; height:auto;  }
-.role { margin:.9rem 0; color:#605e54 }
-footer div > a { font-size:clamp(1rem,2vw,1.65rem); letter-spacing:-.04em }
+.role { margin:.9rem 0; color:#605e54; max-width:none; text-wrap:balance }
 a:hover { color: #ae3217; text-decoration: underline; text-underline-offset: .25em }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
 }
 @media (max-width:850px) {
-  section,footer,.hero { grid-template-columns:1fr; gap:2rem }
-  .hero { padding:3rem 0 }
-  figure { width:min(78%,380px); margin:1rem auto }
-  h1 { font-size:min(17vw,7rem) }
+  section,footer { grid-template-columns:1fr; gap:2rem }
+}
+@media(max-width:760px) {
+  .hero { grid-template-columns:1fr; gap:2.5rem }
+  figure { width:min(78%,360px); margin:0 auto 1rem }
+  h1 { font-size:min(17vw,6rem); margin-block:1.2rem }
 }
 @media (max-width:580px) {
   header { flex-direction:column; align-items:start }
   nav { width:100%; justify-content:space-between; font-size:.86rem; gap:.3rem }
 }
 
-h1 { line-height:.83; margin-block:2rem }
-h1 i { color:#bf391c }
-figure { transform:rotate(1.5deg) }
-figure::after { content:"H. Khan   /   NYC"; position:absolute; bottom:3%; right:5%; font:italic 1rem Georgia,serif }
 .impact { max-width:52ch; padding:0; list-style:none; color:#44443d }
 .impact li + li { margin-top:1rem }
 .impact strong { color:#203e34 }
 #books { align-items:center }
 #books h2 { font-size:clamp(2.3rem,5vw,4.3rem) }
-.index a { display:inline-block; margin-top:1.3rem }
-.shelf > div { --cloth:#203e34; --gold:#ffedb3 }
-.timeline { border-left:1px solid #bcb7ac; padding-left:2rem }
-.timeline > div { position:relative }
-.timeline > div + div { margin-top:3rem }
-.timeline > div::before {
-  content:""; position:absolute; left:calc(-2rem - 6px); top:.65rem;
-  width:11px; height:11px; border-radius:50%; background:#858b70;
-}
-.timeline > div:first-child::before { background:#f25332; box-shadow:0 0 0 5px #f2533220 }
-@media(min-width:851px) {
-  .index { position:sticky; top:3rem; align-self:start }
-}
 #projects { display:flex; flex-wrap:wrap; gap:1rem; font-size:.9rem; padding:1.5rem 0; border-top:1px solid #d9d5cc }
 .shelf { display:flex; align-items:end; flex-wrap:wrap; padding:0 8%; border-bottom:14px solid #805030; box-shadow:0 12px 10px -10px #402b2177 }
-.shelf > div:nth-child(even) { --cloth:#802f20; --gold:#ffe1a1 }
-.shelf > div > button,.shelf a {
+.shelf > div > button {
   color:var(--gold); background:var(--cloth); font:1.25rem Georgia,serif;
   box-shadow:inset 4px 0 6px #0005,inset -3px 0 4px #0004;
-}
-.shelf > div > button {
   writing-mode:vertical-rl; margin:0; width:3.8rem; height:18rem; padding:0; border-radius:4px;
   outline:1px solid currentColor; outline-offset:-7px;
 }
-.shelf > div:nth-child(even) > button { height:16rem; width:3.3rem }
+.shelf > div:nth-of-type(even) > button { height:16rem; width:3.3rem }
 .shelf > div > button:is(:hover,:focus-visible) { transform:translateY(-8px); outline-offset:-4px }
 .shelf > div:has(dialog[open]) > button { visibility:hidden }
 dialog { border:0; background:transparent; color:white; width:min(90vw,28rem); text-align:center; padding:1rem }
 dialog::backdrop { background:#131510ed }
 dialog[open] { overflow:visible }
 h3+p:not(.role) { margin-top:1rem }
-.shelf a { display:flex; flex-direction:column; justify-content:space-between; margin:auto; width:min(90%,30vh,16rem); aspect-ratio:2/3; padding:1rem; font-size:min(4vh,2rem); border:1px solid }
-.shelf svg { width:50%; align-self:center; fill:none; stroke:currentColor; stroke-width:2 }
-.shelf em { font-size:min(2.5vh,1rem) }
 :where(#books) #bonus > button { font:bold 1rem monospace; height:17rem; letter-spacing:.08em }
-#board { margin:0; padding:0; border:0; min-width:0; display:grid; grid-template-columns:repeat(8,1fr); width:min(100%,25rem); user-select:none }
-#board button {
-  display:grid; place-items:center; padding:0; margin:0; min-width:0; border-radius:0; aspect-ratio:1;
-  background:#eee1bc; color:#101510; position:relative; font:min(8vw,2.4rem)/1 "Apple Symbols",serif;
-}
-#board .dark { background:#83987b }
-#board .piece { touch-action:none; cursor:grab }
-#board .selected { background:#efb44b }
-#board .target::after { content:""; width:24%; height:24%; border-radius:50%; background:#25362488 }
-#board button:focus-visible { outline-offset:-3px }
-#board button:disabled { opacity:1; cursor:default }
-#board .drag { z-index:2; pointer-events:none }
-#board .drag { font:inherit }
-dialog[open] {
-  display:grid; grid-template-columns:1fr 1fr; width:min(94vw,72vh,42rem);
-  padding:0; max-width:none; max-height:95vh;
-}
-dialog form { grid-column:1/-1; margin-top:1rem }
-.shelf dialog a,.page { width:100%; aspect-ratio:3/4; padding:clamp(.5rem,2vw,1.6rem); margin:0; box-shadow:0 3px #ddd4bf,0 5px #a59273,0 8px #56412e }
-.shelf dialog a { font-size:min(5.5vw,4vh,2.3rem); transform-origin:right; border-radius:6px 0 0 6px }
-.shelf dialog em { font-size:min(3vw,2.6vh,1rem) }
-.page { background:linear-gradient(90deg,#cfc5ad,#faf5e6 10%); color:#413321; border-radius:0 6px 6px 0 }
-.page h3 { font:italic min(5vw,4vh,2rem) Georgia,serif; letter-spacing:normal; border-bottom:1px solid #cfc5ad; padding-bottom:.7rem }
 @media(prefers-reduced-motion:no-preference) {
   .shelf > div > button { transition:transform .2s }
   dialog[open] .page { animation:unfold .85s both; transform-origin:left }
   @keyframes unfold { 0%,50% { transform:perspective(1000px) rotateY(-90deg) } 100% { transform:perspective(1000px) rotateY(0) } }
 }
 #about a { text-decoration:underline }
-#result { min-height:3.2em }
-#bonus { --cloth:#20203c; --gold:#8df9d8 }
 #reward:not([hidden]) { display:block; text-decoration:underline; margin-top:.75rem }
-.shelf .page p { font:italic min(4vw,2.4vh,1.1rem) Georgia,serif; color:#685640 }
 #bonus.flying { position:relative; z-index:3; pointer-events:none; filter:drop-shadow(6px 10px 9px #18143355) }
 #bonus.flying > button { box-shadow:inset 4px 0 6px #0005, 4px 0 #fbebc4, 7px 0 #20203c }
-.puzzle { position:relative; width:min(100%,25rem) }
-#egg {
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  margin:0; padding:0; width:76px; height:98px; background:transparent;
-  filter:drop-shadow(0 6px 7px #35211066);
-}
-#egg span {
-  position:absolute; inset:0; border-radius:50% 50% 48% 48% / 64% 64% 36% 36%;
-  border:3px solid #573219;
-  background:radial-gradient(ellipse at 34% 24%,#fffce5 4%,transparent 23%),
-    repeating-linear-gradient(35deg,transparent 0 14px,#f08d3038 14px 18px),
-    radial-gradient(ellipse at 35% 32%,#fff4a2,#ffbd38 60%,#c3611d);
-}
-#egg span:first-child { clip-path:polygon(0 0,100% 0,100% 49%,72% 40%,55% 54%,30% 42%,0 56%) }
-#egg span:nth-child(2) { clip-path:polygon(0 55%,30% 41%,55% 53%,72% 39%,100% 48%,100% 100%,0 100%) }
-#egg strong { position:absolute; top:106%; left:50%; transform:translateX(-50%); padding:.35rem .8rem; border-radius:2rem; background:#203e34; white-space:nowrap }
-#egg.cracked { pointer-events:none }
-#egg.cracked strong { display:none }
-#egg.cracked span { opacity:0 }
-#egg.cracked span:first-child { transform:translate(-44px,-42px) rotate(-48deg) }
-#egg.cracked span:nth-child(2) { transform:translate(38px,36px) rotate(35deg) }
-@media(prefers-reduced-motion:no-preference) {
-  #egg:not(.cracked) { animation:hatch .65s ease-out }
-  #egg span { transition:transform .45s ease-out,opacity .28s .18s }
-  @keyframes hatch {
-    from { transform:translate(-25%,-190%) scale(.1) rotate(-20deg) }
-    60% { transform:translate(-50%,-40%) rotate(10deg) }
-    80% { transform:translate(-50%,-55%) rotate(-7deg) }
-  }
-}
-button[hidden] { display:none }
-#egg { touch-action:manipulation }
-#egg svg { position:absolute; inset:0; stroke:#542616; stroke-width:3; stroke-linejoin:round; fill:none }
-#egg path { display:none }
-#egg[data-hits="2"] path, #egg[data-hits="1"] path:first-child { display:block }
-
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 
-#board .white-piece {
-  width:85%; height:85%; fill:#fff; stroke:#191e19; stroke-width:1.9;
-  stroke-linejoin:round; stroke-linecap:round; filter:drop-shadow(0 2px 1px #26251044);
-}
 .roam { width:100%; display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:2rem; padding:1.5rem 0 }
-.roam h3 { font:italic 2.6rem Georgia,serif }
+
 #roam p { margin:1rem 0; max-width:46ch; font-size:1rem }
 #roam a { text-decoration:underline; text-underline-offset:.25rem }
 .roam video { display:block; width:100%; aspect-ratio:1366/850; border-radius:.65rem; box-shadow:0 6px 22px #46311a22 }

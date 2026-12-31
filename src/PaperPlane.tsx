@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 type Point = [number, number, number];
 type Face = { id: string; points: Point[]; shade: number };
@@ -109,49 +109,66 @@ function frameAt(time: number) {
 	return { faces, turn: phase(10) * 56 };
 }
 
-export function PaperPlane({ folded }: { folded: boolean }) {
-	const [time, setTime] = useState(folded ? duration : 0);
-	const current = useRef(time);
-	useEffect(() => {
-		const target = folded ? duration : 0;
+const foldStepMs = 460;
+export function PaperPlane() {
+	const [folded, setFolded] = useState(false);
+	const [time, setTime] = useState(0);
+	const frame = useRef(0);
+	const attach = useCallback(
+		() => () => cancelAnimationFrame(frame.current),
+		[],
+	);
+	function toggle() {
+		cancelAnimationFrame(frame.current);
+		const target = folded ? 0 : duration;
+		setFolded(!folded);
 		if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-			current.current = target;
 			setTime(target);
 			return;
 		}
-		if (current.current === target) return;
-		const start = current.current;
 		const then = performance.now();
-		let frame = 0;
+		const steps = Math.abs(target - time);
 		function tick(now: number) {
-			const distance = Math.min(Math.abs(target - start), (now - then) / 460);
-			current.current = start + Math.sign(target - start) * distance;
-			setTime(current.current);
-			if (distance < Math.abs(target - start))
-				frame = requestAnimationFrame(tick);
+			const distance = Math.min(steps, Math.max(0, now - then) / foldStepMs);
+			setTime(
+				distance === steps
+					? target
+					: time + Math.sign(target - time) * distance,
+			);
+			if (distance < steps) frame.current = requestAnimationFrame(tick);
 		}
-		frame = requestAnimationFrame(tick);
-		return () => cancelAnimationFrame(frame);
-	}, [folded]);
+		frame.current = requestAnimationFrame(tick);
+	}
 	const { faces, turn } = frameAt(time);
 	return (
-		<svg
-			data-folding={time > 0 && time < duration}
-			viewBox="-80 -10 160 160"
-			aria-hidden="true"
+		<button
+			ref={attach}
+			type="button"
+			id="origami"
+			className="paper"
+			data-hint={folded ? "Unfold" : "Fold"}
+			aria-label="Fold paper plane"
+			aria-pressed={folded}
+			onClick={toggle}
 		>
-			<g transform={`rotate(${turn} 0 70)`}>
-				{faces.map(({ id, points, shade }) => (
-					<polygon
-						key={id}
-						points={points.map(([x, y]) => `${x},${y}`).join(" ")}
-						fill={`hsl(14 92% ${61 + shade}%)`}
-						stroke="#972b18"
-						strokeWidth=".65"
-						strokeLinejoin="round"
-					/>
-				))}
-			</g>
-		</svg>
+			<svg
+				data-folding={time !== (folded ? duration : 0)}
+				viewBox="-80 -10 160 160"
+				aria-hidden="true"
+			>
+				<g transform={`rotate(${turn} 0 70)`}>
+					{faces.map(({ id, points, shade }) => (
+						<polygon
+							key={id}
+							points={points.map(([x, y]) => `${x},${y}`).join(" ")}
+							fill={`hsl(14 92% ${61 + shade}%)`}
+							stroke="#972b18"
+							strokeWidth=".65"
+							strokeLinejoin="round"
+						/>
+					))}
+				</g>
+			</svg>
+		</button>
 	);
 }

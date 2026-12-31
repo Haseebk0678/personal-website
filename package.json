@@ -2,7 +2,7 @@
   "name": "portfolio-checks",
   "private": true,
   "scripts": {
-    "lint": "biome lint src tests scripts playwright.config.js vite.config.mjs && html-validate index.html books.html",
+    "lint": "biome lint src tests scripts reviews playwright.config.js vite.config.mjs && html-validate index.html books.html 404.html reviews/index.html",
     "test": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test && npm audit --audit-level=high",
     "build": "vite build",

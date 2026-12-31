@@ -12,6 +12,8 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 
 ## Pull request previews
 
+The review viewer in `reviews/` loads the exact commit linked from the CI comment after GitHub Pages publishes the viewer on main. It runs the bundle inside a sandbox with storage isolated from the live site. Use the ZIP or localhost to check cross-page persistence and downloads.
+
 Successful checks report source-mapped React line coverage across the desktop and phone runs. On same-repository PRs the bot updates one comment with the result and a link to a 14-day preview artifact. Sign in to GitHub, download and extract the ZIP, then open `index.html` or inspect `desktop.png` and `phone.png`. Fork PRs can use the workflow summary and artifacts instead.
 
 ## Pre-PR checks
@@ -32,4 +34,10 @@ From the root, run `docker build -t portfolio .` and then `docker run --rm -p 12
 
 ## Books
 
-Edit the book entries shared by the portfolio and `books.html` in `src/Bookshelf.tsx`. Each dialog has a “To be added” placeholder for personal notes. Checkmate reveals an egg. Cracking it with three hits unlocks the third book in the same browser and origin. Resetting the puzzle keeps the reward. Clearing site data clears it.
+The portfolio and `books.html` share the summaries, links, colors and illustrations in `src/books/catalog.tsx`. Choose **Save bookmark** in an open book to download a 2 × 6 inch SVG for printing at actual size. Each dialog has a “To be added” placeholder for personal notes. Checkmate reveals an egg. Cracking it with three hits unlocks the third book in the same browser and origin. Resetting the puzzle keeps the reward. Clearing site data clears it.
+
+## Interactive features
+
+The day/night switch controls the page and skyline. Day is the default. Both pages remember the selection in local storage when available. The lamp and brightness dial only affect the light and shadows on the desk.
+
+The illustrated desk has day and night screenshots under `tests/visual/`. Review intentional changes before updating them with `npm test -- tests/portfolio/publishing.spec.js --update-snapshots`. CI runs a mobile Lighthouse check against the built site with a minimum performance score of 85.

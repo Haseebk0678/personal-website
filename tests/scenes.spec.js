@@ -43,12 +43,23 @@ test("the desk sheet folds and unfolds", async ({ page }) => {
 	});
 	await test.step("THEN the finished plane has additional folded layers", async () => {
 		await expect(paper).toHaveAttribute("aria-pressed", "true");
+		const reduced = await page.evaluate(
+			() => matchMedia("(prefers-reduced-motion: reduce)").matches,
+		);
+		if (!reduced) {
+			await expect(drawing).toHaveAttribute("data-folding", "true");
+			await expect(drawing).toHaveCSS("animation-name", "none");
+		}
 		await expect
 			.poll(async () => (await shape()).length)
 			.toBeGreaterThan(sheet.length);
 		await expect(drawing).toHaveAttribute("data-folding", "false", {
 			timeout: test.info().timeout,
 		});
+		await expect(drawing).toHaveCSS(
+			"animation-name",
+			reduced ? "none" : "launch-dart",
+		);
 	});
 	await test.step("WHEN the plane is clicked again", async () => {
 		await paper.click();

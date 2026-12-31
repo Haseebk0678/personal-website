@@ -1,59 +1,46 @@
+import { ShelfArt } from "./portfolio/ShelfArt";
+import { ThemeSwitch, useTheme } from "./portfolio/Theme";
 import styles from "./Library.module.css";
 import { animate } from "motion/mini";
 import { useLayoutEffect, useRef, useState } from "react";
-const books = [
-	{
-		title: "The Secret History",
-		url: "https://www.penguinrandomhouse.com/books/176619/the-secret-history-by-donna-tartt/9781400031702/",
-		art: "M12 25L50 8L88 25Z M13 31H87 M13 84H87 M9 91H91 M22 37V78 M28 37V78 M47 37V78 M53 37V78 M72 37V78 M78 37V78",
-		author: "Donna Tartt",
-	},
-	{
-		title: "The Song of Achilles",
-		url: "https://madelinemiller.com/the-song-of-achilles/",
-		art: "M36 90Q50 79 64 90 M50 84V73 M18 8C45 31 1 62 50 73C99 62 55 31 82 8 M25 22H75 M36 22V67 M43 22V70 M50 22V73 M57 22V70 M64 22V67",
-		author: "Madeline Miller",
-	},
-	{
-		title: "Ready Player One",
-		secret: true,
-		url: "https://www.penguinrandomhouse.com/books/209887/ready-player-one-by-ernest-cline/",
-		art: "M20 22H60V12H80V42H70V52H60V62H50V72H40V82H20V62H30V52H40V42H20Z M50 22V32H60V22Z",
-		author: "Ernest Cline",
-	},
-];
+import { BookArt, books, type Volume } from "./books/catalog";
+import { Bookmark } from "./books/Bookmark";
+import "./books/reader.css";
 
-type Title = (typeof books)[number];
-function Cover({ book }: { book: Title }) {
+function Cover({ book }: { book: Volume }) {
 	return (
 		<>
-			{book.title}
-			<svg viewBox="0 0 100 100" aria-hidden="true">
-				<path d={book.art} />
-			</svg>
+			<span className="book-title">{book.title}</span>
+			<BookArt book={book} />
 			<em>{book.author}</em>
 		</>
 	);
 }
+
+const coverTurnSeconds = 0.55;
+const coverLiftPixels = 30;
+
 function Book({
 	book,
 	bonusRef,
 	hidden,
 	facing = false,
 }: {
-	book: Title;
+	book: Volume;
 	bonusRef?: React.RefObject<HTMLDivElement | null>;
 	hidden: boolean;
 	facing?: boolean;
 }) {
 	const dialog = useRef<HTMLDialogElement>(null);
+	if (hidden) return null;
+
 	function open(event: React.MouseEvent<HTMLButtonElement>) {
 		const spine = event.currentTarget;
-		const book = dialog.current;
-		if (!book) return;
+		const reader = dialog.current;
+		if (!reader) return;
 		const start = spine.getBoundingClientRect();
-		book.showModal();
-		const cover = book.querySelector("a");
+		reader.showModal();
+		const cover = reader.querySelector<HTMLElement>(".book-cover");
 		if (!cover) return;
 		const end = cover.getBoundingClientRect();
 		const dx = start.left + start.width / 2 - end.right;
@@ -64,28 +51,54 @@ function Book({
 				{
 					transform: [
 						`translate(${dx}px,${dy}px) perspective(900px) rotateY(-78deg)`,
-						`translate(${dx / 2}px,${dy / 2 - 30}px) perspective(900px) rotateY(-55deg)`,
+						`translate(${dx / 2}px,${dy / 2 - coverLiftPixels}px) perspective(900px) rotateY(-55deg)`,
 						"translate(0,0) perspective(900px) rotateY(0)",
 					],
 				},
-				{ duration: 0.55, ease: "easeOut" },
+				{ duration: coverTurnSeconds, ease: "easeOut" },
 			);
 		}
 	}
 	return (
-		<div ref={bonusRef} id={book.secret ? "bonus" : undefined} hidden={hidden}>
+		<div
+			ref={bonusRef}
+			id={book.secret ? "bonus" : undefined}
+			style={
+				{ "--cloth": book.cloth, "--gold": book.foil } as React.CSSProperties
+			}
+		>
 			<button type="button" aria-haspopup="dialog" onClick={open}>
 				{facing ? <Cover book={book} /> : book.title}
+				<span
+					className="ribbon"
+					aria-hidden="true"
+					onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+					onPointerMove={(e) => {
+						const ribbon = e.currentTarget;
+						if (!ribbon.hasPointerCapture(e.pointerId)) return;
+						const bounds = ribbon.getBoundingClientRect();
+						if (e.clientY > bounds.bottom) {
+							ribbon.releasePointerCapture(e.pointerId);
+							ribbon.closest("button")?.click();
+						}
+					}}
+				/>
 			</button>
-			<dialog ref={dialog} aria-label={book.title}>
-				<a href={book.url}>
+			<dialog ref={dialog} aria-label={book.title} closedby="any">
+				<div className="book-cover">
 					<Cover book={book} />
-				</a>
+				</div>
 				<div className="page">
+					<span className="genre">{book.genre}</span>
+					<p className="synopsis">{book.synopsis}</p>
+					<a href={book.url} target="_blank" rel="noreferrer">
+						Book details ↗
+					</a>
 					<h3>My thoughts</h3>
-					<p>To be added</p>
+					<p className="thoughts">To be added</p>
 				</div>
 				<form method="dialog">
+					<Bookmark book={book} />
 					<button type="submit">Put back</button>
 				</form>
 			</dialog>
@@ -174,15 +187,20 @@ export default function Bookshelf({
 					Favorite <i>books.</i>
 				</h2>
 				<p>
-					<a href="books.html">Browse my bookshelf ↗</a>
+					<a className="library-link" href="books.html">
+						Browse my bookshelf ↗
+					</a>
 				</p>
-				<p id="discovery" hidden={!discovered}>
-					Nice, you found the secret Easter egg! My third book recommendation is{" "}
-					<i>Ready Player One</i>. (If you’ve read it, the Easter egg will make
-					more sense.)
-				</p>
+				{discovered && (
+					<p id="discovery">
+						Nice, you found the secret Easter egg! My third book recommendation
+						is <i>Ready Player One</i>. (If you’ve read it, the Easter egg will
+						make more sense.)
+					</p>
+				)}
 			</div>
 			<div className="shelf">
+				<ShelfArt />
 				{books.map((book) => (
 					<Book
 						key={book.title}
@@ -198,11 +216,13 @@ export default function Bookshelf({
 
 export function Library() {
 	const unlocked = readUnlock();
+	const { theme, toggle } = useTheme();
 	return (
-		<main className={styles.library}>
+		<main data-scene={theme} className={styles.library}>
 			<nav aria-label="Bookshelf navigation">
 				<a href="index.html">← Haseeb Khan</a>
 				<i>Reading room</i>
+				<ThemeSwitch theme={theme} toggle={toggle} />
 			</nav>
 			<h1>
 				My <i>bookshelf.</i>

@@ -2,6 +2,7 @@ const { defineConfig } = require("@playwright/test");
 const baseURL = process.env.BASE_URL || "http://127.0.0.1:8179";
 module.exports = defineConfig({
 	testDir: "./tests",
+	snapshotPathTemplate: "{testDir}/visual/{projectName}/{arg}{ext}",
 	reporter: [["list"], ["./tests/coverage.js"]],
 	webServer: process.env.BASE_URL
 		? undefined

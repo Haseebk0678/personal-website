@@ -13,3 +13,5 @@ Write all new and changed tests in GIVEN / WHEN / THEN format. Use named Playwri
 # Engineering approach
 
 Before implementing a change, inspect the existing architecture, deployment constraints and tests. Check relevant skills first, including frontend-patterns for UI work. Explain consequential design decisions and tradeoffs briefly. Prefer small reusable components, minimal state and dependencies, and accessible HTML. Plan keyboard, focus, responsive layout, reduced motion and failure behavior where applicable. Keep the portfolio and downloadable preview working offline. Run the relevant checks and report any unverified behavior.
+
+Prefer derived values, event handlers and native browser behavior over useEffect. Use useSyncExternalStore for external subscriptions and keep effects only when necessary for synchronization.

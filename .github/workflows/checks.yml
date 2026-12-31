@@ -27,6 +27,10 @@ jobs:
         run: npm test
         env:
           BASE_URL: http://127.0.0.1:8080
+      - name: Measure mobile performance
+        run: |
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:8080/ --only-categories=performance --chrome-flags="--headless" --quiet --output=json --output-path="$RUNNER_TEMP/lighthouse.json"
+          node scripts/ci/performance.mjs "$RUNNER_TEMP/lighthouse.json"
       - name: Package interactive site and screenshots
         run: |
           cp test-results/*/*.png preview/
@@ -62,6 +66,8 @@ jobs:
           id=$(gh api "$comments" --paginate --jq '.[] | select(.user.login=="github-actions[bot]" and (.body | startswith("<!-- portfolio-preview -->"))) | .id' | head -1)
           body="<!-- portfolio-preview -->
           **JavaScript line coverage · $COVERAGE%** for \`${HEAD_SHA:0:7}\`
+
+          [Open the isolated website preview](https://haseebk0678.github.io/personal-website.github.io/reviews/?commit=$HEAD_SHA)
 
           [Download the interactive preview and screenshots]($PREVIEW)
 
