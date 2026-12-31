@@ -38,7 +38,7 @@ test("shared pages advertise a local card and a missing page has a way home", as
 	page,
 	request,
 }) => {
-	const home = "https://haseebk0678.github.io/personal-website.github.io/";
+	const home = "https://haseebk0678.github.io/personal-website/";
 	await test.step("GIVEN a packaged portfolio", async () => {
 		await page.goto("/");
 	});
@@ -46,6 +46,12 @@ test("shared pages advertise a local card and a missing page has a way home", as
 		await test.step(`WHEN the link to ${path} is shared`, () =>
 			page.goto(path));
 		await test.step("THEN its preview image is available", async () => {
+			const sharedPage =
+				path === "index.html" ? home : new URL(path, home).href;
+			await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+				"content",
+				sharedPage,
+			);
 			const image = await page
 				.locator('meta[property="og:image"]')
 				.getAttribute("content");
@@ -66,7 +72,7 @@ test("the review viewer isolates the submitted site and routes its reading room"
 	const commit = "a".repeat(gitShaLength);
 	await test.step("GIVEN a review of the built files at a pinned revision", async () => {
 		await page.route(
-			`https://raw.githubusercontent.com/Haseebk0678/personal-website.github.io/${commit}/**`,
+			`https://raw.githubusercontent.com/Haseebk0678/personal-website/${commit}/**`,
 			async (route) => {
 				const filename = new URL(route.request().url()).pathname.split(
 					`/${commit}/`,
@@ -149,4 +155,55 @@ test("the browser discovers the portrait in the initial HTML", async ({
 		expect(preload).toBe(source);
 		expect(photos).toEqual([new URL(source, page.url()).href]);
 	});
+});
+
+test("development and packaged pages keep the public URLs", async ({
+	request,
+}) => {
+	const routes = {
+		"/": "index.html",
+		"/index.html": "index.html",
+		"/books.html": "books.html",
+		"/404.html": "404.html",
+	};
+	const dev =
+		await test.step("GIVEN the Vite server and built portfolio", async () => {
+			const { createServer } = await import("vite");
+			const server = await createServer({
+				server: { host: "127.0.0.1", port: 0, open: false },
+				logLevel: "error",
+			});
+			await server.listen();
+			return server;
+		});
+	try {
+		for (const [route, file] of Object.entries(routes)) {
+			const pages =
+				await test.step(`WHEN visiting ${route} on both servers`, async () => {
+					const responses = await Promise.all([
+						request.get(route),
+						request.get(new URL(route, dev.resolvedUrls.local[0]).href),
+					]);
+					for (const response of responses) expect(response.status()).toBe(200);
+					return Promise.all(responses.map((response) => response.text()));
+				});
+			await test.step("THEN the correct document is served without Jekyll front matter", async () => {
+				const source = await readFile(`src/pages/${file}`, "utf8");
+				expect(source).toContain(`permalink: /${file}`);
+				const title = source.match(/<title>.*<\/title>/)[0];
+				for (const html of pages) {
+					expect(html).toMatch(/^<!DOCTYPE html>/i);
+					expect(html).toContain(title);
+				}
+				const [built, development] = pages;
+				expect(built).toBe(await readFile(`preview/${file}`, "utf8"));
+				if (file !== "404.html") {
+					expect(development).toContain('src="/src/main.tsx"');
+					expect(built).toContain('src="assets/app.js"');
+				}
+			});
+		}
+	} finally {
+		await dev.close();
+	}
 });

@@ -1,4 +1,10 @@
+FROM node:22-alpine AS package
+WORKDIR /site
+COPY src/pages/ src/pages/
+COPY reviews/ reviews/
+COPY assets/ assets/
+COPY scripts/preview.mjs scripts/pages.mjs scripts/
+RUN node scripts/preview.mjs
+
 FROM nginx:stable-alpine
-COPY index.html books.html 404.html /usr/share/nginx/html/
-COPY assets/ /usr/share/nginx/html/assets/
-COPY reviews/ /usr/share/nginx/html/reviews/
+COPY --from=package /site/preview/ /usr/share/nginx/html/

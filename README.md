@@ -1,10 +1,12 @@
 # Haseeb Khan’s portfolio
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000. The committed bundle works directly on GitHub Pages. Run `npm ci` once and `npm run dev` for Vite with React Fast Refresh. Use `npm run build` to regenerate `assets/app.js` and `assets/app.css`. Commit both bundles with their source. CI checks for drift.
+Run `npm ci` once and `npm run dev` for Vite with React Fast Refresh. Run `npm run build` to regenerate `assets/app.js`, `assets/app.css` and the offline site in `preview/`. Commit both bundles with their source. CI checks for drift.
+
+To view the built site, open `preview/index.html` directly or run `python3 -m http.server 8000 --bind 127.0.0.1 --directory preview` and visit http://127.0.0.1:8000.
 
 ## Layout
 
-- `index.html` is the GitHub Pages entry point.
+- `src/pages/` contains the homepage, bookshelf and 404 HTML. GitHub Pages uses the Jekyll permalinks to publish them at `/`, `/books.html` and `/404.html`. Vite, Docker and the downloadable preview serve the same paths.
 - `src/` holds the React components written in TypeScript and CSS.
 - `assets/` holds the generated browser bundle, images and résumé.
 - `tests/` contains Playwright specs for the site, bookshelf and chess puzzle, plus the coverage reporter. Use GIVEN / WHEN / THEN steps.

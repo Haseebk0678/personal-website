@@ -2,7 +2,7 @@
 const frame = document.querySelector("iframe");
 const statusLine = document.querySelector('[role="status"]');
 const commit = new URLSearchParams(location.search).get("commit");
-const repository = "Haseebk0678/personal-website.github.io";
+const repository = "Haseebk0678/personal-website";
 const root = `https://raw.githubusercontent.com/${repository}/${commit}/`;
 
 async function source(path) {
@@ -17,11 +17,17 @@ async function preview() {
 		return;
 	}
 	const [home, books, css, js] = await Promise.all(
-		["index.html", "books.html", "assets/app.css", "assets/app.js"].map(source),
+		[
+			"src/pages/index.html",
+			"src/pages/books.html",
+			"assets/app.css",
+			"assets/app.js",
+		].map(source),
 	);
 	const pages = { "index.html": home, "books.html": books };
 	function show(name) {
 		const html = pages[name]
+			.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "")
 			.replace(
 				'href="assets/app.css"',
 				() => `href="data:text/css;charset=utf-8,${encodeURIComponent(css)}"`,
